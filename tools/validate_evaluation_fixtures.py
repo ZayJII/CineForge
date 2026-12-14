@@ -107,8 +107,9 @@ def validate_fixture(root: Path) -> list[str]:
         for asset_id in shot.get("asset_ids", []):
             if asset_id not in asset_ids:
                 errors.append(f"{shot.get('shot_id')} references unknown asset {asset_id}")
+        known_dependencies = decision_ids | cue_ids | character_ids | location_ids | asset_ids | {screenplay.get("screenplay_id")}
         for dependency in shot.get("depends_on", []):
-            if dependency not in decision_ids and dependency not in cue_ids and dependency != screenplay.get("screenplay_id"):
+            if dependency not in known_dependencies:
                 errors.append(f"{shot.get('shot_id')} has unknown dependency {dependency}")
     for character in characters.get("characters", []):
         for asset_id in character.get("reference_asset_ids", []):
