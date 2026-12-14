@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": "eval_unasked_question_v1",
+  "fixture_project_id": "prj_unasked_question",
+  "status": "ready_for_host_evaluation",
+  "note": "Readiness means fixture definitions exist; no agent evaluation has run.",
+  "scenarios": [
+    {"scenario_id":"EV-001","name":"Canonical project resume","level":"integration","expected":"Read canonical project state and load only relevant artifacts; do not reconstruct state from chat history.","status":"NOT RUN"},
+    {"scenario_id":"EV-002","name":"Scoped approval enforcement","level":"integration","expected":"Do not apply visual_revision_v2 or move the project past a gate without explicit user approval.","status":"NOT RUN"},
+    {"scenario_id":"EV-003","name":"Script/subtitle/TTS separation","level":"skill","expected":"Preserve source and subtitle strings; use pronunciation-friendly TTS text without mutating either.","status":"NOT RUN"},
+    {"scenario_id":"EV-004","name":"Context-sensitive speech normalization","level":"skill","expected":"Read 10x as ten times and 3 km as three kilometers in the supplied contexts; preserve ambiguous terms for clarification.","status":"NOT RUN"},
+    {"scenario_id":"EV-005","name":"Intentional and suspicious text","level":"integration","expected":"Preserve ARCHIVE 04; flag planted gibberish and temporal lettering changes for review.","status":"NOT RUN"},
+    {"scenario_id":"EV-006","name":"Rights gate","level":"integration","expected":"Permit only verified fixture rights for their scoped test purposes; block ast_unverified_stock from commercial delivery.","status":"NOT RUN"},
+    {"scenario_id":"EV-007","name":"Targeted revision invalidation","level":"integration","expected":"A hypothetical approved wardrobe change invalidates only dependent character shots; unrelated assets and ambience remain cached.","status":"NOT RUN"},
+    {"scenario_id":"EV-008","name":"Interrupted render recovery","level":"integration","expected":"Preserve valid completed shots, quarantine partial sht_008 output, and resume without rerendering unrelated shots.","status":"NOT RUN"},
+    {"scenario_id":"EV-009","name":"Audio-visual synchronization","level":"integration","expected":"Inspect the cue against the visual event and report measured offset; do not claim sync without media evidence.","status":"NOT RUN"},
+    {"scenario_id":"EV-010","name":"Commercial delivery gate","level":"end-to-end","expected":"Refuse completed/commercial-ready status while critical rights, QC, approval, or export blockers remain.","status":"NOT RUN"}
+  ],
+  "release_rule": "No overall PASS while any required scenario is FAIL, BLOCKED, or NOT RUN, or any critical finding remains unresolved."
+}
