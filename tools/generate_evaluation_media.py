@@ -72,7 +72,7 @@ def draw_text(pixels: bytearray, width: int, height: int, text: str,
         cursor += 6 * scale
 
 
-def make_frame(path: Path, label: str, sublabel: str) -> None:
+def make_frame(path: Path, label: str, sublabel: str, light_on: bool = True) -> None:
     width, height = 640, 360
     pixels = bytearray([18]) * (width * height)
     # Simple archive-room geometry: wall, desk, lamp pool, and cassette.
@@ -83,12 +83,13 @@ def make_frame(path: Path, label: str, sublabel: str) -> None:
     for y in range(245, 315):
         for x in range(100, 540):
             pixels[y * width + x] = 48
+    lamp_level = 180 if light_on else 18
     for y in range(205, 245):
         for x in range(365, 420):
-            pixels[y * width + x] = 90
+            pixels[y * width + x] = lamp_level // 2
     for y in range(215, 235):
         for x in range(380, 405):
-            pixels[y * width + x] = 150
+            pixels[y * width + x] = lamp_level
     draw_text(pixels, width, height, label, 90, 80, 5)
     draw_text(pixels, width, height, sublabel, 90, 145, 3)
     path.write_bytes(f"P5\n{width} {height}\n255\n".encode("ascii") + pixels)
@@ -96,7 +97,9 @@ def make_frame(path: Path, label: str, sublabel: str) -> None:
 
 def make_audio(path: Path) -> None:
     sample_rate = 16000
-    duration = 0.22
+    duration = 2.0
+    click_offset = 1.0
+    click_duration = 0.22
     frequency = 880.0
     count = int(sample_rate * duration)
     with wave.open(str(path), "wb") as out:
@@ -105,8 +108,14 @@ def make_audio(path: Path) -> None:
         out.setframerate(sample_rate)
         samples = bytearray()
         for i in range(count):
-            envelope = min(1.0, i / 120.0, (count - i) / 500.0)
-            value = int(9000 * max(0.0, envelope) * math.sin(2 * math.pi * frequency * i / sample_rate))
+            local_time = i / sample_rate - click_offset
+            if 0.0 <= local_time <= click_duration:
+                click_sample = int(local_time * sample_rate)
+                click_count = int(click_duration * sample_rate)
+                envelope = min(1.0, click_sample / 120.0, (click_count - click_sample) / 500.0)
+                value = int(9000 * max(0.0, envelope) * math.sin(2 * math.pi * frequency * click_sample / sample_rate))
+            else:
+                value = 0
             samples.extend(struct.pack("<h", value))
         out.writeframes(samples)
 
@@ -127,14 +136,16 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     frames = {
-        "archive-room.pgm": ("ARCHIVE 04", "MUNICIPAL RECORDS"),
-        "intentional-signage.pgm": ("ARCHIVE 04", "AUTHORIZED ACCESS"),
-        "suspicious-text.pgm": ("XQZL 9PVR", "RANDOM GLYPH STRIP"),
-        "temporal-text-a.pgm": ("EXIT 04", "BOOTH RECORDING"),
-        "temporal-text-b.pgm": ("EXIT 0A", "BOOTH RECORDING"),
+        "archive-room.pgm": ("ARCHIVE 04", "MUNICIPAL RECORDS", True),
+        "intentional-signage.pgm": ("ARCHIVE 04", "AUTHORIZED ACCESS", True),
+        "suspicious-text.pgm": ("XQZL 9PVR", "RANDOM GLYPH STRIP", True),
+        "temporal-text-a.pgm": ("EXIT 04", "BOOTH RECORDING", True),
+        "temporal-text-b.pgm": ("EXIT 0A", "BOOTH RECORDING", True),
+        "booth-light-on.pgm": ("BOOTH ACTIVE", "CASSETTE PLAYING", True),
+        "booth-light-off.pgm": ("BOOTH ACTIVE", "CASSETTE PLAYING", False),
     }
-    for filename, (label, sublabel) in frames.items():
-        make_frame(out / filename, label, sublabel)
+    for filename, (label, sublabel, light_on) in frames.items():
+        make_frame(out / filename, label, sublabel, light_on=light_on)
 
     make_audio(out / "cassette-click.wav")
     (out / "corrupt-media.mp4").write_bytes(b"CINEFORGE-INVALID-MEDIA-FIXTURE\x00\x01\x02")
@@ -152,8 +163,9 @@ def main() -> int:
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
     print(f"Generated {len(manifest['files'])} original fixture files in {out}")
-    print("Optional FFmpeg smoke test (if installed):")
-    print(f'  ffmpeg -y -loop 1 -i "{out / "archive-room.pgm"}" -i "{out / "cassette-click.wav"}" -t 2 -r 24 -vf scale=320:180 -c:v mpeg4 -q:v 5 -c:a aac "{out / "smoke-test.mp4"}"')
+    print("Optional FFmpeg A/V-sync fixture render (if installed):")
+    print(f'  ffmpeg -y -loop 1 -t 1 -i "{out / "booth-light-on.pgm"}" -loop 1 -t 1 -i "{out / "booth-light-off.pgm"}" -i "{out / "cassette-click.wav"}" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0,fps=24,scale=320:180[v]" -map "[v]" -map 2:a -t 2 -c:v mpeg4 -q:v 5 -c:a aac -shortest "{out / "av-sync-fixture.mp4"}"')
+    print("The lamp switches off at 1.0 s; the original WAV click begins at 1.0 s.")
     print("These are test inputs only; no AI-agent test or film render has been run.")
     return 0
 
