@@ -21,6 +21,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | Skill | Status | Responsibility |
 |---|---|---|
 | [cinematography](visual/cinematography/SKILL.md) | review | Defines framing, camera movement, lighting intent, and shot visual treatment |
+| [visual-continuity-and-artifact-inspection](visual/visual-continuity-and-artifact-inspection/SKILL.md) | review | Checks continuity, visual defects, gibberish text, and temporal text artifacts |
 
 ## Planned skill families
 
@@ -49,6 +50,7 @@ Before adding a skill:
 - [Screenplay Writing design audit](../docs/audits/screenplay-writing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Directing and Storyboarding design audit](../docs/audits/directing-and-storyboarding-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Cinematography design audit](../docs/audits/cinematography-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Visual Continuity and Artifact Inspection design audit](../docs/audits/visual-continuity-and-artifact-inspection-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
