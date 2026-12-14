@@ -8,7 +8,7 @@
 
 ## 1. Result
 
-<badge>20 / 20 static checks passed</badge>
+**20 / 20 static checks passed**
 
 The orchestrator specification is structurally complete and consistent with the current CineForge design documents. The skill remains in `review`, not `approved`, because the acceptance cases have not yet been executed against a working host-agent/runtime and project fixture.
 
