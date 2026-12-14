@@ -6,6 +6,7 @@ on:
     paths:
       - "skills/**"
       - "tools/validate_skill_library.py"
+      - "tools/test_validate_skill_library.py"
       - ".github/workflows/skill-library-validation.yml"
   pull_request:
     paths:
