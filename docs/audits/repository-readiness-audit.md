@@ -66,7 +66,19 @@ The validator checks:
 
 The validator does not run the acceptance cases or validate model behavior, tool availability, media quality, or licensing decisions. Its result must never be used to promote a skill to `approved`.
 
-## 5. Remaining release blockers
+## 5. Static automation status
+
+- A standard-library-only validator checks all skill specifications and acceptance-case file structure.
+- Unit tests for the validator cover valid metadata, malformed frontmatter, missing sections, invalid status values, and missing acceptance files.
+- A GitHub Actions workflow is configured to run the validator unit tests and static repository check on relevant changes.
+- The observed workflow attempts terminated before any job steps ran (the job reported no assigned runner). Therefore, automated CI execution is **not verified**. Do not treat those workflow attempts as passing or failing Python tests. Run both commands locally or restore a working Actions runner before relying on CI:
+
+```bash
+python -m unittest discover -s tools -p "test_*.py" -v
+python tools/validate_skill_library.py
+```
+
+## 6. Remaining release blockers
 
 CineForge is not yet a runtime-ready production system. The following work still requires a selected host agent and target environment:
 
@@ -79,7 +91,7 @@ CineForge is not yet a runtime-ready production system. The following work still
 7. Inspect actual rendered exports and audio; static documents cannot prove visual or sound quality.
 8. Promote skills individually only after their direct and integration tests pass.
 
-## 6. Final decision
+## 7. Final decision
 
 **Static specification library: ready for host-agent integration testing.**  
 **Runtime and production release: not yet approved.**
