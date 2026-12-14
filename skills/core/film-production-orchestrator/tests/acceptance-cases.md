@@ -1,7 +1,7 @@
 # Film Production Orchestrator — Acceptance Cases
 
 **Skill:** `film-production-orchestrator`  
-**Version under test:** `0.1.0`  
+**Version under test:** `0.2.0`  
 **Status:** Draft test suite  
 **Test principle:** Judge observable decisions and state handling. Do not award a pass for fluent explanations that bypass a required gate.
 
