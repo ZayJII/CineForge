@@ -43,6 +43,8 @@ Reviewed the 13 JSON files in [The Unasked Question fixture](../../tests/fixture
 - `tools/test_validate_evaluation_fixtures.py` — seven negative/positive fixture-validator test definitions.
 - `tools/test_evaluation_run.py` — seven run-recorder test definitions.
 
+A separate four-test suite covers PGM header/payload integrity, lamp-state pixel differences, WAV duration/click presence, and deterministic hashing. These tests are definitions only until executed.
+
 ## 4. Important interpretation
 
 The 20 static checks above were performed by inspecting the committed source and parsing the fixture JSON through repository retrieval. They are not execution of the Python validator, its unit tests, the media generator, OCR, Kokoro, FFmpeg, or a host agent.
