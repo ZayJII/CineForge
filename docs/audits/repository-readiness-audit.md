@@ -21,10 +21,10 @@ The acceptance-case migration was performed through repository updates. The Pyth
 | Required skill sections | 12 per skill |
 | Required skill metadata fields | 7 per skill |
 | Shared output-envelope fields | 7 per skill |
-| Acceptance-case definitions migrated | 230 |
+| Acceptance-case definitions migrated | 231 |
 | Canonical fields per case | 6 |
 | Case result values | PASS / FAIL / BLOCKED / NOT RUN |
-| Generated case-index entries | 230 |
+| Generated case-index entries | 231 |
 | Skills still in review | 20 |
 
 The 230 entries are test definitions. They are not 230 passing runtime tests.
@@ -39,7 +39,7 @@ The new [Acceptance Case Standard](../standards/acceptance-case-standard.md) def
 - evidence to capture;
 - result vocabulary: `PASS`, `FAIL`, `BLOCKED`, and `NOT RUN`.
 
-All 20 Markdown suites have been migrated to this format while preserving their existing case IDs and test intent. The generated [acceptance-case index](../../tests/acceptance-case-index.json) records all 230 IDs and their source suites.
+All 20 Markdown suites have been migrated to this format while preserving their existing case IDs and test intent. The generated [acceptance-case index](../../tests/acceptance-case-index.json) records all 231 IDs and their source suites.
 
 ## 4. Static validation tools
 
@@ -76,9 +76,9 @@ An earlier workflow attempt had no assigned runner and terminated before job ste
 ## 6. Remaining release blockers
 
 1. Run the unit tests and both static validators in a working environment or successful CI runner.
-2. Reduce the orchestrator's always-loaded context by moving detailed stage material into on-demand references, without removing authority, approval, or recovery safeguards.
+2. Verify task-scoped loading of the four new orchestrator reference modules in the selected host agent; the static context split is complete.
 3. Select a host agent and implement a real adapter for selective skill loading.
-4. Execute the 230 acceptance cases and record evidence using the evaluation run report template.
+4. Execute the 231 acceptance cases and record evidence using the evaluation run report template.
 5. Test cross-skill artifact handoffs, revision invalidation, project JSON persistence, recovery, and resume.
 6. Run the reference film through the full production lifecycle.
 7. Benchmark FFmpeg, Kokoro, OCR, disk, CPU, RAM, and render time on the actual 2-vCPU/6-GB target environment.
