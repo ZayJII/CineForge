@@ -16,6 +16,7 @@ on:
     paths:
       - "skills/**"
       - "tools/validate_skill_library.py"
+      - "tools/test_validate_skill_library.py"
       - "tools/validate_acceptance_cases.py"
       - "tools/test_validate_acceptance_cases.py"
       - "tests/**"
