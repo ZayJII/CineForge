@@ -71,7 +71,7 @@ The GitHub Actions workflow is configured to:
 2. validate the skill library;
 3. validate the acceptance-case schema and generated index.
 
-An earlier workflow attempt had no assigned runner and terminated before job steps. The updated workflow has not yet been confirmed by an actual successful run. Therefore CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
+The latest observed workflow run (#55, triggered by the 2026-12-15 documentation update) also terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
 
 ## 6. Remaining release blockers
 
