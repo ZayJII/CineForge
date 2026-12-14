@@ -185,7 +185,7 @@ Inspect generated media for accidental lettering, long text streaks, gibberish, 
 
 ### Speech and audio integrity
 
-Maintain separate screenplay, subtitle, and TTS text representations. Normalize numbers, units, multipliers, abbreviations, acronyms, names, and technical terms contextually. Maintain a pronunciation lexicon and listen to test samples before long synthesis runs. Verify dialogue clarity, clipping, levels, ambience, sound effects, music, and synchronization.
+Maintain three distinct text representations: `script_text` preserves the screenplay as authored; `subtitle_text` preserves the intended written form shown to viewers; `tts_text` contains pronunciation-friendly text sent to synthesis. For example, `10x` may remain `10x` in `script_text` and `subtitle_text`, while `tts_text` becomes `ten times` when context confirms a multiplier. Normalize numbers, dates, units, multipliers, abbreviations, acronyms, names, and technical terms contextually—never by blind global replacement. Maintain a project pronunciation lexicon for names, locations, invented words, foreign terms, and recurring vocabulary. Pin and test the exact Kokoro runtime before relying on phoneme or dictionary features. Generate and listen to short pronunciation samples before long synthesis runs. Verify dialogue clarity, clipping, levels, ambience, sound effects, music, and synchronization.
 
 ### Rights integrity
 
