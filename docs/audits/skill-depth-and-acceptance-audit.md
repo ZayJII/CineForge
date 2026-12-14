@@ -150,20 +150,25 @@ The current architecture has a sound ownership pattern that should be preserved:
 
 This is a design-level ownership review. Actual handoff behavior still requires host-agent tests.
 
-## 5. Prioritized remediation plan
+## 5. Remediation status and next work
 
-1. **Normalize the acceptance-case schema** without changing case intent or IDs.
-2. **Add a case index and validation tool** that checks unique IDs, required fields, evaluator type, and result vocabulary.
-3. **Split the orchestrator entry point safely** into a concise activation skill plus on-demand references, preserving all gates.
-4. **Create host-neutral evaluation fixtures and run records** for the reference short film and cross-skill handoffs.
-5. **Select the host agent and implement its adapter** only after its loading/tool contract is known.
-6. **Run direct and integration evaluations**, then benchmark Kokoro, FFmpeg, OCR, CPU, RAM, disk, and render time on the target environment.
+The first two recommendations have been implemented in the repository:
+1. All 230 existing cases were migrated to the six-field [Acceptance Case Standard](../standards/acceptance-case-standard.md), preserving IDs and scenario intent.
+2. A generated [case index](../../tests/acceptance-case-index.json), standard-library validator, unit-test definitions, and GitHub Actions steps were added.
+
+The Python validators and unit tests have not yet been executed in this environment. The workflow must run on an assigned runner before their automated results can be reported.
+
+Remaining work, in order:
+1. Split the oversized orchestrator entry point safely into a concise activation skill plus on-demand references, preserving all authority, approval, routing, and recovery safeguards.
+2. Create host-neutral evaluation fixtures and repeatable run records for the reference short film and cross-skill handoffs.
+3. Select the host agent and implement its adapter only after its loading/tool contract is known.
+4. Execute direct and integration evaluations, then benchmark Kokoro, FFmpeg, OCR, CPU, RAM, disk, and render time on the target environment.
 
 ## 6. Audit decision
 
 **Specification structure:** consistent across the 20-skill library.  
-**Behavioral test design:** substantial and relevant, but needs a canonical schema and execution harness.  
+**Acceptance-case design:** standardized and indexed across 230 definitions; runtime execution is pending.  
 **Runtime readiness:** not established.  
 **Skill approval:** none; all 20 remain `review`.
 
-The next implementation task should be the acceptance-case schema and validator. It is host-neutral, lightweight, and creates the foundation needed to evaluate skills rigorously without prematurely choosing an agent platform.
+The next implementation task should be reducing the orchestrator's always-loaded context without weakening its safeguards, then creating the host-neutral evaluation fixtures and run-record workflow.
