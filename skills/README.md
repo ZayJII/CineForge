@@ -110,6 +110,10 @@ Run `python -m unittest discover -s tools -p "test_*.py" -v` to test the validat
 
 Use the [Evaluation Run Report Template](../docs/standards/evaluation-run-report-template.md) to record actual skill, integration, and end-to-end test evidence. A test definition or static check must never be reported as a runtime pass.
 
+## Latest depth and acceptance audit
+
+See the [Skill Depth and Acceptance Audit](../docs/audits/skill-depth-and-acceptance-audit.md). The audit confirms structural completeness across the 20 specifications and reviews all 230 test definitions. It also identifies three concrete next steps before runtime evaluation: standardize case fields/result vocabulary, add a host-neutral case index/validator, and move detailed orchestrator material into on-demand references without removing approval or recovery safeguards.
+
 ## Implementation status
 
 All 20 catalog entries have repository skill files, acceptance tests, and static audit reports. They are implemented as skill specifications, not yet runtime-approved. Runtime execution, target-VM benchmarking, and approval remain pending.
