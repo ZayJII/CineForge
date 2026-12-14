@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "characters": [
+    {
+      "character_id": "chr_mara",
+      "name": "Mara Vale",
+      "role": "night-shift archivist",
+      "status": "approved",
+      "appearance": ["woman in her early thirties", "short dark hair", "tired but attentive eyes"],
+      "wardrobe": ["dark charcoal cardigan", "pale blue shirt", "simple wristwatch"],
+      "voice": {"language": "en-US", "accent": "General American", "delivery": "quiet, grounded, restrained"},
+      "continuity_constraints": ["cardigan and shirt remain unchanged in all scenes", "wristwatch remains on left wrist"],
+      "reference_asset_ids": ["ast_character_reference"]
+    }
+  ]
+}
