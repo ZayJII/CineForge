@@ -24,6 +24,10 @@
 | 14 | Integration acceptance checklist | PASS |
 | 15 | Runtime readiness is not falsely claimed | PASS |
 
+## Additional adapter contract
+
+A separate [Host Adapter Contract](../architecture/host-adapter-contract.md) now defines logical operations, event trace schema, conformance levels, and evidence requirements without selecting a vendor. It is still a design contract, not an implemented adapter.
+
 ## Open runtime work
 
 - Select the actual host agent/runtime.
