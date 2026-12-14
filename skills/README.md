@@ -24,6 +24,12 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [sound-design-and-audio-post](audio/sound-design-and-audio-post/SKILL.md) | review | Plans ambience, foley, effects, music, synchronization, and mixing |
 | [subtitles-and-localization](audio/subtitles-and-localization/SKILL.md) | review | Produces readable, synchronized subtitles and localized text |
 
+## Engineering
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [python-media-automation](engineering/python-media-automation/SKILL.md) | review | Manages project JSON, manifests, safe file operations, and lightweight orchestration |
+
 ## Asset intelligence
 
 | Skill | Status | Responsibility |
@@ -77,6 +83,7 @@ Before adding a skill:
 - [Asset Research and Selection design audit](../docs/audits/asset-research-and-selection-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Asset Rights and Attribution design audit](../docs/audits/asset-rights-and-attribution-design-audit.md) — static specification consistency checks; runtime/legal tests remain pending.
 - [AI Media Production design audit](../docs/audits/ai-media-production-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Python Media Automation design audit](../docs/audits/python-media-automation-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
