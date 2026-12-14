@@ -64,14 +64,14 @@ All 20 skills in the catalog now have:
 - a dedicated acceptance-test file;
 - a static design audit report.
 
-The repository currently contains **230 acceptance-test definitions** across the 20 skills. These are test cases written for future execution; they are not 230 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
+The repository currently contains **230 acceptance-test definitions** across the 20 skills. All cases now use the canonical six-field schema and are listed in [`tests/acceptance-case-index.json`](../tests/acceptance-case-index.json). These are test definitions, not 230 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
 
 The only optional specialist is `ai-media-production`. It requires an actual image/video generation capability from the host agent and is not a dependency of the core system.
 
 ## Skill authoring rules
 
 Before adding a skill:
-1. Read [Skill Specification Standard](../docs/standards/skill-specification-standard.md).
+1. Read [Skill Specification Standard](../docs/standards/skill-specification-standard.md) and [Acceptance Case Standard](../docs/standards/acceptance-case-standard.md).
 2. Confirm ownership and dependencies in the [catalog](../docs/architecture/skill-catalog-and-dependency-map.md).
 3. Use the required `SKILL.md` structure and include meaningful evaluation cases.
 4. Do not claim a tool or capability exists unless it is available and verified.
@@ -106,7 +106,7 @@ Before adding a skill:
 
 ## Static validation and evaluation records
 
-Run `python -m unittest discover -s tools -p "test_*.py" -v` to test the validator, then `python tools/validate_skill_library.py` to check metadata, required sections, output-envelope fields, and acceptance-case files. GitHub Actions is configured to run both checks on relevant changes, but the observed workflow attempts ended before any job steps ran because no runner was assigned. CI execution is therefore unverified; do not treat those attempts as test results. These are static checks, not execution of the 230 skill acceptance cases.
+Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py`. The acceptance validator checks required case fields, evaluator/result vocabulary, global ID uniqueness, and index consistency. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`. GitHub Actions is configured to run these checks, but the earlier observed workflow attempts ended before any job steps ran because no runner was assigned. CI execution remains unverified until a job actually runs. These are static checks, not execution of the 230 skill acceptance cases.
 
 Use the [Evaluation Run Report Template](../docs/standards/evaluation-run-report-template.md) to record actual skill, integration, and end-to-end test evidence. A test definition or static check must never be reported as a runtime pass.
 
