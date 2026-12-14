@@ -2,12 +2,12 @@
 
 **Audit date:** 2026-12-15  
 **Branch:** `main`  
-**Audit type:** Static repository/specification review and acceptance-schema migration record  
+**Audit type:** Static repository/specification review, acceptance-schema migration, and evaluation-fixture audit  
 **Result:** Skill specifications and acceptance definitions are present; automated execution and runtime validation remain unverified.
 
 ## 1. Scope
 
-This review covers all 20 skill entry points, their 20 acceptance suites, the canonical acceptance-case standard, the generated case index, static validator source, validator unit-test definitions, and CI workflow configuration.
+This review covers all 20 skill entry points, their 20 acceptance suites, the canonical acceptance-case standard, the generated case index, the reference-film fixture, media generator, fixture validator, evidence recorder, unit-test definitions, host adapter contract, and CI workflow configuration.
 
 The acceptance-case migration and reference-film fixture pack were committed through repository updates. The Python validators, fixture generator, evidence recorder, and unit tests are authored, but could not be executed in the current environment because a repository clone could not be fetched. The configured GitHub Actions workflow must run successfully before automated validation can be claimed.
 
@@ -81,7 +81,7 @@ The GitHub Actions workflow is configured to:
 3. validate the acceptance-case schema and generated index;
 4. validate the reference-film fixture and its scenario/run-record contracts.
 
-The latest observed workflow run #76 (after the fixture validator and run recorder were added) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
+The latest observed workflow run #90 (after the fixture validator, evidence recorder, and broad tool/test path filters were added) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
 
 ## 6. Remaining release blockers
 
