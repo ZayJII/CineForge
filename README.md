@@ -208,6 +208,10 @@ CineForge/
 
 Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples. Run `python -m unittest discover -s tools -p "test_*.py" -v` and `python tools/validate_skill_library.py` from the repository root. The first command tests the validator itself; the second checks skill metadata, required sections, shared output fields, and test-file presence. A GitHub Actions workflow is configured to run both on relevant changes. These checks are static and do not execute the 230 skill acceptance cases or approve runtime behavior.
 
+## Latest skill-library audit
+
+The [Skill Depth and Acceptance Audit](docs/audits/skill-depth-and-acceptance-audit.md) reviewed all 20 skill entry points and 230 acceptance-case definitions. It found the specification structure consistent, while identifying the next host-neutral work: normalize the acceptance-case schema, add a case-index validator, and reduce the orchestrator's always-loaded context by moving detailed material into on-demand references. All skills remain in `review`; these are design findings, not runtime test results.
+
 ## Contributing
 
 Contributions should improve the accuracy, usefulness, clarity, and testability of the filmmaking knowledge. Prefer evidence-based guidance, cite authoritative references where practical, distinguish established practice from subjective creative advice, and include examples or evaluation cases for significant workflow changes.
