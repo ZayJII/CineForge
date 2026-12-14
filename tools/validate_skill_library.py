@@ -134,7 +134,7 @@ def main() -> int:
         test_file = skill_file.parent / "tests" / "acceptance-cases.md"
         if test_file.is_file():
             test_text = test_file.read_text(encoding="utf-8")
-            total_cases += len(re.findall(r"^#{2,3}\\s+[A-Z]{2,}-\\d+\\b", test_text, re.M))
+            total_cases += len(re.findall(r"^#{2,3}\s+[A-Z]{2,}-\d+\b", test_text, re.M))
     print(f"Found {total_cases} acceptance case definitions.")
     print("Static structure only; acceptance behavior and runtime integration remain untested.")
     return 1 if failures else 0
