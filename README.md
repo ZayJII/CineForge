@@ -194,6 +194,7 @@ The current design specifications are maintained separately so each can be revie
 - [Orchestrator stage transitions](docs/architecture/orchestrator-stage-transitions.md) — stage gates, specialist handoffs, approval behavior, pause/recovery, and acceptance tests.
 - [Skill catalog and dependency map](docs/architecture/skill-catalog-and-dependency-map.md) — skill responsibilities, boundaries, optional capabilities, dependencies, and implementation order.
 - [Host agent integration guide](docs/architecture/host-agent-integration-guide.md) — vendor-neutral skill loading, handoffs, tool adapters, persistence, and runtime gates.
+- [Host adapter contract](docs/architecture/host-adapter-contract.md) — logical adapter API, event trace schema, conformance levels, and evaluation evidence.
 - [Skill specification standard](docs/standards/skill-specification-standard.md) — required skill structure, inputs/outputs, boundaries, versioning, and evaluation rubric.
 - [Evaluation project and test matrix](docs/standards/evaluation-project-and-test-matrix.md) — reference short film, skill/integration tests, regression cases, and CPU/RAM measurements.
 
