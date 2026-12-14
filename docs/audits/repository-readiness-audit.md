@@ -48,7 +48,7 @@ All 20 Markdown suites use this format. The 230 original cases were migrated wit
 
 ## 4. Static validation tools
 
-Two standard-library-only validators are available:
+Three standard-library-only validators are available, plus the generator and evidence recorder:
 
 - [Skill library validator](../../tools/validate_skill_library.py) — metadata, directory/name, semantic version, required sections, output-envelope fields, and acceptance-file presence.
 - [Acceptance-case validator](../../tools/validate_acceptance_cases.py) — canonical fields, evaluator/result vocabulary, global ID uniqueness, skill paths, and index consistency.
@@ -62,6 +62,7 @@ Commands from the repository root:
 python -m unittest discover -s tools -p "test_*.py" -v
 python tools/validate_skill_library.py
 python tools/validate_acceptance_cases.py
+python tools/validate_evaluation_fixtures.py
 ```
 
 After adding, removing, or renaming a case, regenerate the index and commit the updated file:
