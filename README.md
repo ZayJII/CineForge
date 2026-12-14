@@ -176,6 +176,7 @@ The current design specifications are maintained separately so each can be revie
 - [Orchestrator stage transitions](docs/architecture/orchestrator-stage-transitions.md) — stage gates, specialist handoffs, approval behavior, pause/recovery, and acceptance tests.
 - [Skill catalog and dependency map](docs/architecture/skill-catalog-and-dependency-map.md) — skill responsibilities, boundaries, optional capabilities, dependencies, and implementation order.
 - [Skill specification standard](docs/standards/skill-specification-standard.md) — required skill structure, inputs/outputs, boundaries, versioning, and evaluation rubric.
+- [Evaluation project and test matrix](docs/standards/evaluation-project-and-test-matrix.md) — reference short film, skill/integration tests, regression cases, and CPU/RAM measurements.
 
 These documents are proposed specifications. They describe the intended system and do not imply that the corresponding runtime or skills have already been implemented.
 
