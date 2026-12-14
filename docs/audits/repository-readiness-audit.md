@@ -24,7 +24,12 @@ The acceptance-case migration and reference-film fixture pack were committed thr
 | Acceptance-case definitions migrated | 231 |
 | Canonical fields per case | 6 |
 | Case result values | PASS / FAIL / BLOCKED / NOT RUN |
-| Generated case-index entries | 231 |\n| Reference-film project fixture | 1 |\n| Reference-film evaluation scenarios | 10 (all NOT RUN) |\n| Evaluation media generator | 1 |\n| Evaluation fixture validator | 1 |\n| Evidence-backed run recorder | 1 |
+| Generated case-index entries | 231 |
+| Reference-film project fixture | 1 |
+| Reference-film evaluation scenarios | 10 (all NOT RUN) |
+| Evaluation media generator | 1 |
+| Evaluation fixture validator | 1 |
+| Evidence-backed run recorder | 1 |
 | Skills still in review | 20 |
 
 The 231 entries are test definitions. They are not 231 passing runtime tests.
@@ -46,7 +51,10 @@ All 20 Markdown suites use this format. The 230 original cases were migrated wit
 Two standard-library-only validators are available:
 
 - [Skill library validator](../../tools/validate_skill_library.py) — metadata, directory/name, semantic version, required sections, output-envelope fields, and acceptance-file presence.
-- [Acceptance-case validator](../../tools/validate_acceptance_cases.py) — canonical fields, evaluator/result vocabulary, global ID uniqueness, skill paths, and index consistency.\n- [Evaluation fixture validator](../../tools/validate_evaluation_fixtures.py) — project fixture schema, cross-references, rights invariants, dialogue representations, and scenario/run-record integrity.\n- [Evaluation run recorder](../../tools/evaluation_run.py) — host-neutral evidence recording, status aggregation, and release-gate separation.\n- [Evaluation media generator](../../tools/generate_evaluation_media.py) — creates small original PGM/WAV/corrupt-media test inputs with SHA-256 manifest.
+- [Acceptance-case validator](../../tools/validate_acceptance_cases.py) — canonical fields, evaluator/result vocabulary, global ID uniqueness, skill paths, and index consistency.
+- [Evaluation fixture validator](../../tools/validate_evaluation_fixtures.py) — project fixture schema, cross-references, rights invariants, dialogue representations, and scenario/run-record integrity.
+- [Evaluation run recorder](../../tools/evaluation_run.py) — host-neutral evidence recording, status aggregation, and release-gate separation.
+- [Evaluation media generator](../../tools/generate_evaluation_media.py) — creates small original PGM/WAV/corrupt-media test inputs with SHA-256 manifest.
 
 Commands from the repository root:
 
