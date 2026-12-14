@@ -106,13 +106,13 @@ Before adding a skill:
 
 ## Static validation and evaluation records
 
-Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py`. The acceptance validator checks required case fields, evaluator/result vocabulary, global ID uniqueness, and index consistency. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`. GitHub Actions is configured to run these checks, but the earlier observed workflow attempts ended before any job steps ran because no runner was assigned. CI execution remains unverified until a job actually runs. These are static checks, not execution of the 230 skill acceptance cases.
+Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py`. The acceptance validator checks required case fields, evaluator/result vocabulary, global ID uniqueness, and index consistency. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`. GitHub Actions is configured to run these checks, but the earlier observed workflow attempts ended before any job steps ran because no runner was assigned. CI execution remains unverified until a job actually runs. These are static checks, not execution of the 231 skill acceptance cases.
 
 Use the [Evaluation Run Report Template](../docs/standards/evaluation-run-report-template.md) to record actual skill, integration, and end-to-end test evidence. A test definition or static check must never be reported as a runtime pass.
 
 ## Latest depth and acceptance audit
 
-See the [Skill Depth and Acceptance Audit](../docs/audits/skill-depth-and-acceptance-audit.md). The audit confirms structural completeness across the 20 specifications and reviews all 230 test definitions. It also identifies three concrete next steps before runtime evaluation: standardize case fields/result vocabulary, add a host-neutral case index/validator, and move detailed orchestrator material into on-demand references without removing approval or recovery safeguards.
+See the [Skill Depth and Acceptance Audit](../docs/audits/skill-depth-and-acceptance-audit.md). The audit confirms structural completeness across the 20 specifications and reviews all 231 test definitions. The acceptance schema and index are standardized, and the orchestrator's detailed material has been moved into four task-scoped references. Runtime evaluation, host-agent selection, and measured context savings remain outstanding.
 
 ## Implementation status
 
