@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-14  
 **Branch:** `main`  
 **Audit type:** Static skill-library depth, interface, and acceptance-suite review  
-**Result:** Core specifications are structurally complete; acceptance definitions need normalization and execution infrastructure before behavioral approval.
+**Result:** Core specifications and acceptance schemas are standardized; runtime execution and host-agent evaluation infrastructure remain pending.
 
 ## 1. Scope and method
 
@@ -66,18 +66,12 @@ All 20 entry points contain the required purpose/boundaries, activation conditio
 
 **Disposition:** Keep the current standard. Structural completeness is a useful baseline, but it is not proof that the content is behaviorally correct.
 
-### F-02 — Acceptance suites are useful but not normalized to one case schema
+### F-02 — Acceptance suites are useful and now use one canonical case schema
 
 **Severity:** Medium  
-The 231 cases describe meaningful normal, edge, failure, approval, rights, continuity, text-integrity, and tool-unavailable situations. However, the files use more than one presentation convention (for example, `Input / Expected / Fail if`, `Scenario / Pass / Fail`, and the orchestrator's explicit `PASS / FAIL / BLOCKED / NOT RUN` vocabulary).
+**Disposition: Implemented.** All 231 cases across 20 suites use the six-field [Acceptance Case Standard](../standards/acceptance-case-standard.md), including evaluator type, input/scenario, expected behavior, prohibited behavior, evidence, and result vocabulary. The case index records 231 IDs. The additional ORCH-025 case follows the same schema.
 
-This is readable to a human but makes a future automated evaluator harder to build consistently. Some tests are qualitative and require a reviewer; those should remain human-evaluated rather than being forced into brittle keyword assertions.
-
-**Required improvement:**
-- Define one canonical case template with stable ID, skill/version, setup/fixture, input, expected observable behavior, prohibited behavior, evidence to capture, evaluator type (`automated`, `human`, or `hybrid`), and result vocabulary.
-- Preserve all existing intent and IDs while migrating cases in batches.
-- Make `NOT RUN` and `BLOCKED` distinct from `PASS`.
-- Add explicit evidence requirements for subjective craft tests.
+Some tests are qualitative and correctly remain human- or hybrid-evaluated rather than being forced into brittle keyword assertions. The schema migration and static index validation do not constitute behavioral test execution.
 
 ### F-03 — No acceptance execution harness exists yet
 
@@ -95,10 +89,7 @@ The repository contains test definitions, but no host-agent evaluation runner th
 **Severity:** Medium  
 The orchestrator entry point was approximately 35.5k characters before optimization. It contained important authority, approval, recovery, routing, and lifecycle rules, but loading every detail for every task could consume unnecessary context.
 
-**Required improvement:**
-- Keep the entry point focused on activation, authority hierarchy, state lookup, stage gates, routing, and recovery decisions.
-- Move detailed stage-transition tables, extensive handoff examples, and long checklists into linked references where they are not needed on every invocation.
-- Preserve the canonical behavior and test coverage during any split; do not shorten by deleting safeguards.
+**Disposition (2026-12-15): Implemented and statically audited.** The always-loaded entry point is now 17,538 characters, down from 35,530 (50.6% source-size reduction). Four task-scoped references hold stage routing/gates, authority/state/handoffs, recovery/invalidation, and quality/rights/delivery. Critical safeguards remain summarized in the entry point. ORCH-025 covers selective loading. Actual token savings and host behavior remain unverified until a runtime exposes loading traces.
 
 ### F-05 — Runtime-sensitive technical claims correctly defer to installed-version checks, but external evidence is not yet collected
 
@@ -152,8 +143,8 @@ This is a design-level ownership review. Actual handoff behavior still requires 
 
 ## 5. Remediation status and next work
 
-The first two recommendations have been implemented in the repository:
-1. All 230 existing cases were migrated to the six-field [Acceptance Case Standard](../standards/acceptance-case-standard.md), preserving IDs and scenario intent.
+The acceptance-schema and validation recommendations have been implemented in the repository:
+1. All 230 original cases were migrated to the six-field [Acceptance Case Standard](../standards/acceptance-case-standard.md), preserving IDs and scenario intent.
 2. A generated [case index](../../tests/acceptance-case-index.json), standard-library validator, unit-test definitions, and GitHub Actions steps were added.
 
 The Python validators and unit tests have not yet been executed in this environment. The workflow must run on an assigned runner before their automated results can be reported.
@@ -172,8 +163,8 @@ Remaining work, in order:
 ## 6. Audit decision
 
 **Specification structure:** consistent across the 20-skill library.  
-**Acceptance-case design:** standardized and indexed across 230 definitions; runtime execution is pending.  
+**Acceptance-case design:** standardized and indexed across 231 definitions; runtime execution is pending.  
 **Runtime readiness:** not established.  
 **Skill approval:** none; all 20 remain `review`.
 
-The next implementation task should be reducing the orchestrator's always-loaded context without weakening its safeguards, then creating the host-neutral evaluation fixtures and run-record workflow.
+The next implementation task should be creating host-neutral evaluation fixtures and a repeatable run-record workflow, then selecting and validating the host-agent adapter.
