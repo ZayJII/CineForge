@@ -2,9 +2,12 @@
 
 **Status:** Proposed vendor-neutral integration contract  
 **Purpose:** Explain how to load and operate CineForge skills inside one existing host AI agent without creating a separate multi-agent system.  
-**Depends on:** [Production Architecture](production-architecture.md), [Project State and Artifact Contracts](project-state-and-artifact-contracts.md), [Orchestrator Stage Transitions](orchestrator-stage-transitions.md), [Skill Specification Standard](../standards/skill-specification-standard.md), and [Skill Catalog](skill-catalog-and-dependency-map.md).
+**Depends on:** [Host Adapter Contract](host-adapter-contract.md), [Production Architecture](production-architecture.md), [Project State and Artifact Contracts](project-state-and-artifact-contracts.md), [Orchestrator Stage Transitions](orchestrator-stage-transitions.md), [Skill Specification Standard](../standards/skill-specification-standard.md), and [Skill Catalog](skill-catalog-and-dependency-map.md).
 
 ## 1. Integration objective
+
+See the [Host Adapter Contract](host-adapter-contract.md) for the normative logical API, event trace schema, conformance levels, and evaluation evidence requirements.
+
 
 CineForge is a portable skill library. The host agent remains the only reasoning agent. It reads a small skill index, loads the orchestrator when lifecycle coordination is needed, and loads only the relevant specialist skill for the current task.
 
