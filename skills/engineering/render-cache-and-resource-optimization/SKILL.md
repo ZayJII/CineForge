@@ -149,6 +149,7 @@ A partial output is not a valid cache hit unless it passes integrity checks and 
 - If disk space is low, stop safely and remove only verified disposable intermediates.
 - If a render is interrupted, verify partial output before retrying.
 - If measured performance is too slow, identify the actual bottleneck before changing the pipeline.
+- Never lower the approved final resolution, frame rate, codec quality, or other delivery target without explicit user approval.
 
 ## 7. Output contract
 
