@@ -1,7 +1,7 @@
 # Host Agent Integration Guide — Design Audit
 
 **Audit type:** Static architecture and interface audit  
-**Result:** 15 / 15 checks passed  
+**Result:** 16 / 16 static checks passed  
 **Status:** Proposed integration contract; runtime adapter testing remains pending.
 
 ## Checks
@@ -23,6 +23,7 @@
 | 13 | Approval, rights, privacy, and upload gates | PASS |
 | 14 | Integration acceptance checklist | PASS |
 | 15 | Runtime readiness is not falsely claimed | PASS |
+| 16 | Host adapter contract defines logical operations, traces, and conformance levels | PASS |
 
 ## Additional adapter contract
 
