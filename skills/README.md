@@ -24,6 +24,12 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [sound-design-and-audio-post](audio/sound-design-and-audio-post/SKILL.md) | review | Plans ambience, foley, effects, music, synchronization, and mixing |
 | [subtitles-and-localization](audio/subtitles-and-localization/SKILL.md) | review | Produces readable, synchronized subtitles and localized text |
 
+## Quality and delivery
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [ai-slop-prevention-and-humanization](quality/ai-slop-prevention-and-humanization/SKILL.md) | review | Reviews specificity, natural dialogue, emotion, pacing, and deliberate style |
+
 ## Engineering
 
 | Skill | Status | Responsibility |
@@ -88,6 +94,7 @@ Before adding a skill:
 - [Python Media Automation design audit](../docs/audits/python-media-automation-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [FFmpeg Video Engineering design audit](../docs/audits/ffmpeg-video-engineering-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Render Cache and Resource Optimization design audit](../docs/audits/render-cache-and-resource-optimization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [AI Slop Prevention and Humanization design audit](../docs/audits/ai-slop-prevention-and-humanization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
