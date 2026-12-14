@@ -31,7 +31,7 @@ The 230 entries are test definitions. They are not 230 passing runtime tests.
 
 ## 3. Acceptance-case standardization
 
-The new [Acceptance Case Standard](../standards/acceptance-case-standard.md) defines:
+The [Acceptance Case Standard](../standards/acceptance-case-standard.md) defines:
 - evaluator type: `automated`, `human`, or `hybrid`;
 - input/scenario;
 - expected behavior;
@@ -39,7 +39,7 @@ The new [Acceptance Case Standard](../standards/acceptance-case-standard.md) def
 - evidence to capture;
 - result vocabulary: `PASS`, `FAIL`, `BLOCKED`, and `NOT RUN`.
 
-All 20 Markdown suites have been migrated to this format while preserving their existing case IDs and test intent. The generated [acceptance-case index](../../tests/acceptance-case-index.json) records all 231 IDs and their source suites.
+All 20 Markdown suites use this format. The 230 original cases were migrated without changing their IDs or scenario intent, and ORCH-025 was added for selective reference loading. The generated [acceptance-case index](../../tests/acceptance-case-index.json) records all 231 IDs and their source suites.
 
 ## 4. Static validation tools
 
@@ -76,7 +76,7 @@ An earlier workflow attempt had no assigned runner and terminated before job ste
 ## 6. Remaining release blockers
 
 1. Run the unit tests and both static validators in a working environment or successful CI runner.
-2. Verify task-scoped loading of the four new orchestrator reference modules in the selected host agent; the static context split is complete.
+2. Verify task-scoped loading of the four orchestrator reference modules in the selected host agent; the static context split is complete.
 3. Select a host agent and implement a real adapter for selective skill loading.
 4. Execute the 231 acceptance cases and record evidence using the evaluation run report template.
 5. Test cross-skill artifact handoffs, revision invalidation, project JSON persistence, recovery, and resume.
