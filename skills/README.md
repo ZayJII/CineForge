@@ -79,6 +79,7 @@ Before adding a skill:
 
 ## Audit records
 
+- [Skill Library Integration Audit](../docs/audits/skill-library-integration-audit.md) — cross-skill inventory, interface, and dependency checks; runtime tests remain pending.
 - [Film Production Orchestrator design audit](../docs/audits/film-production-orchestrator-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Cinematic Storytelling design audit](../docs/audits/cinematic-storytelling-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Screenplay Writing design audit](../docs/audits/screenplay-writing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
