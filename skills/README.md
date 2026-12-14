@@ -64,7 +64,7 @@ All 20 skills in the catalog now have:
 - a dedicated acceptance-test file;
 - a static design audit report.
 
-The repository currently contains **231 acceptance-test definitions** across the 20 skills. All cases now use the canonical six-field schema and are listed in [`tests/acceptance-case-index.json`](../tests/acceptance-case-index.json). These are test definitions, not 231 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
+The repository currently contains **231 acceptance-test definitions** across the 20 skills. A host-neutral reference film fixture, fixture validator, original-media generator, and evidence-backed run recorder are also included. All cases now use the canonical six-field schema and are listed in [`tests/acceptance-case-index.json`](../tests/acceptance-case-index.json). These are test definitions, not 231 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
 
 The only optional specialist is `ai-media-production`. It requires an actual image/video generation capability from the host agent and is not a dependency of the core system.
 
