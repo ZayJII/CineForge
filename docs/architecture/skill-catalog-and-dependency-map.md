@@ -73,9 +73,10 @@ The pronunciation lexicon and runtime-specific phoneme/G2P handling belong to th
 | Skill | Owns | Primary outputs | Boundaries |
 |---|---|---|---|
 | asset-research-and-selection | Search strategy, source comparison, relevance, visual fit, quality, shot matching, source availability | Candidate asset shortlist, selected asset recommendations, source metadata | Does not declare legal clearance without rights review |
+| ai-media-production | Prompt and reference design for images/video using generation capabilities already available to the host agent; iteration, consistency guidance, output review, generation provenance | Generation briefs/prompts, candidate generated assets, revision notes, provenance metadata | No mandatory external model/API; cannot assume generation tools exist or claim a generation succeeded without an actual result |
 | asset-rights-and-attribution | License verification, commercial-use compatibility, modification rights, attribution wording, provenance records, asset quarantine | Rights status, evidence record, credits/attribution data, rejection findings | Does not assume download availability means permission |
 
-Stock-footage research and AI-generated media acquisition may use different procedures but should initially share the asset-research-and-selection skill. Generated-media provenance must still be recorded in the asset manifest.
+Stock-footage discovery belongs to asset-research-and-selection. Prompting, reference preparation, and iterative creation of generated images/video belong to ai-media-production, which is optional and only runs when the host agent has an available generation capability. Neither skill may assume an external model API or cloud service. Generated-media provenance must still be recorded in the asset manifest.
 
 ## 7. Engineering skills
 
@@ -125,13 +126,15 @@ The default production order is:
 3. screenplay-writing creates the screenplay and scene breakdown.
 4. directing-and-storyboarding and production-design-and-visual-bible prepare the visual plan.
 5. cinematography turns dramatic intent into shot specifications.
-6. asset-research-and-selection finds suitable media; asset-rights-and-attribution verifies its use.
-7. kokoro-tts-production prepares speech and creates approved voice takes when dialogue is ready.
-8. visual-continuity-and-artifact-inspection checks source/reference assets and produced shots.
-9. ffmpeg-video-engineering and python-media-automation produce and manage shot outputs with render-cache-and-resource-optimization.
-10. film-editing assembles the story; sound-design-and-audio-post and subtitles-and-localization complete audio and text.
-11. ai-slop-prevention-and-humanization reviews craft; production-quality-control runs acceptance checks.
-12. delivery-and-publishing packages approved outputs.
+6. asset-research-and-selection finds suitable footage, stills, and sound assets.
+7. ai-media-production creates generated images/video only when an appropriate host-agent capability is available; otherwise the orchestrator uses researched media or another approved method.
+8. asset-rights-and-attribution verifies third-party permissions and records provenance for all external assets.
+9. kokoro-tts-production prepares speech and creates approved voice takes when dialogue is ready.
+10. visual-continuity-and-artifact-inspection checks source/reference assets and produced shots.
+11. python-media-automation, ffmpeg-video-engineering, and render-cache-and-resource-optimization produce and manage shot outputs.
+12. film-editing assembles the story; sound-design-and-audio-post and subtitles-and-localization complete audio and text.
+13. ai-slop-prevention-and-humanization reviews craft; production-quality-control runs acceptance checks.
+14. delivery-and-publishing packages approved outputs.
 
 This is a default dependency map, not a rigid requirement to invoke every skill for every film. The orchestrator may skip a skill when its output is not needed, but must record why a required check is not applicable.
 
@@ -166,18 +169,19 @@ Build in dependency order, not simply in the order shown in the catalog.
 9. sound-design-and-audio-post
 10. subtitles-and-localization
 11. asset-research-and-selection
-12. asset-rights-and-attribution
+12. ai-media-production (optional; requires an available generation capability)
+13. asset-rights-and-attribution
 
 ### Phase D — Engineering and finishing
-13. python-media-automation
-14. ffmpeg-video-engineering
-15. render-cache-and-resource-optimization
-16. film-editing
+14. python-media-automation
+15. ffmpeg-video-engineering
+16. render-cache-and-resource-optimization
+17. film-editing
 
 ### Phase E — Quality and delivery
-17. ai-slop-prevention-and-humanization
-18. production-quality-control
-19. delivery-and-publishing
+18. ai-slop-prevention-and-humanization
+19. production-quality-control
+20. delivery-and-publishing
 
 This order may be adjusted after prototypes reveal real dependencies. Do not implement all skills at once. Each skill must pass its own review and relevant integration tests before the next dependent skill is treated as ready.
 
