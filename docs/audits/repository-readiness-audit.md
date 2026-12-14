@@ -27,7 +27,7 @@ The acceptance-case migration was performed through repository updates. The Pyth
 | Generated case-index entries | 231 |
 | Skills still in review | 20 |
 
-The 230 entries are test definitions. They are not 230 passing runtime tests.
+The 231 entries are test definitions. They are not 231 passing runtime tests.
 
 ## 3. Acceptance-case standardization
 
