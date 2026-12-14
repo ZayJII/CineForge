@@ -182,6 +182,7 @@ These are target standards; actual export support will be implemented and valida
 - [Evaluation project and test matrix](docs/standards/evaluation-project-and-test-matrix.md) — reference film, integration cases, and resource measurements.
 - [Skill library integration audit](docs/audits/skill-library-integration-audit.md) — inventory and cross-skill contract audit; runtime validation remains pending.
 - [Repository readiness audit](docs/audits/repository-readiness-audit.md) — static review of the 20 skill specifications, 231 acceptance-case definitions, and current release blockers.
+- [Evaluation fixture and recorder audit](docs/audits/evaluation-fixture-and-runner-audit.md) — static review of the benchmark project and evidence-recording tools.
 - [Evaluation fixture and recorder audit](docs/audits/evaluation-fixture-and-runner-audit.md) — static review of the benchmark project and host-neutral evaluation tools.
 
 ## Design documents
@@ -220,10 +221,15 @@ CineForge/
 │   ├── standards/
 │   └── audits/
 ├── tools/
+│   ├── evaluation_run.py
+│   ├── generate_evaluation_media.py
 │   ├── validate_skill_library.py
-│   └── validate_acceptance_cases.py
+│   ├── validate_acceptance_cases.py
+│   └── validate_evaluation_fixtures.py
 ├── tests/
-│   └── acceptance-case-index.json
+│   ├── acceptance-case-index.json
+│   └── fixtures/
+│       └── the-unasked-question/
 └── skills/
     ├── core/
     ├── story/
@@ -234,7 +240,7 @@ CineForge/
     └── quality/
 ```
 
-Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite using the [Acceptance Case Standard](docs/standards/acceptance-case-standard.md). Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py` plus `python tools/validate_evaluation_fixtures.py` from the repository root. The validators check skill structure, canonical case fields, unique IDs, and the generated case index; they do not execute the 231 behavioral cases or approve runtime behavior. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`.
+Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite using the [Acceptance Case Standard](docs/standards/acceptance-case-standard.md). Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, `python tools/validate_acceptance_cases.py`, and `python tools/validate_evaluation_fixtures.py` from the repository root. The validators check skill structure, canonical case fields, unique IDs, and the generated case index; they do not execute the 231 behavioral cases or approve runtime behavior. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`.
 
 ## Latest skill-library audit
 
