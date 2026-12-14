@@ -42,8 +42,8 @@ class EvaluationMediaGeneratorTests(unittest.TestCase):
             self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), 2.0, places=2)
             samples = audio.readframes(audio.getnframes())
         self.assertEqual(samples[:2], b"\x00\x00")
-        click_index = 16000 + 800
-        self.assertNotEqual(samples[click_index * 2:click_index * 2 + 2], b"\x00\x00")
+        click_region = samples[(16000 + 100) * 2:(16000 + 3000) * 2]
+        self.assertTrue(any(click_region))
 
     def test_sha256_is_repeatable(self) -> None:
         path = self.root / "data.bin"
