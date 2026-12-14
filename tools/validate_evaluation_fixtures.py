@@ -131,6 +131,8 @@ def validate_fixture(root: Path) -> list[str]:
             license_data = asset.get("license", {})
             if not license_data.get("identifier") or not license_data.get("evidence"):
                 errors.append(f"verified asset {asset.get('asset_id')} lacks license evidence")
+            if license_data.get("commercial_use") is not True:
+                errors.append(f"verified fixture asset {asset.get('asset_id')} lacks commercial-use permission")
         elif asset.get("approved_purposes"):
             errors.append(f"unverified asset {asset.get('asset_id')} must have no approved purposes")
 
