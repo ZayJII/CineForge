@@ -79,7 +79,7 @@ Before adding a skill:
 
 ## Audit records
 
-- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — final static review of all 20 skill specifications and 231 acceptance-case definitions; runtime release blockers remain documented.
+- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — static review of all 20 skill specifications, 231 acceptance-case definitions, and release blockers.\n- [Evaluation Fixture and Recorder Audit](../docs/audits/evaluation-fixture-and-runner-audit.md) — static review of the reference-film fixture and evidence recorder.
 
 - [Skill Library Integration Audit](../docs/audits/skill-library-integration-audit.md) — cross-skill inventory, interface, and dependency checks; runtime tests remain pending.
 - [Host Agent Integration Guide Audit](../docs/audits/host-agent-integration-guide-audit.md) — static integration contract checks; adapter tests remain pending.
