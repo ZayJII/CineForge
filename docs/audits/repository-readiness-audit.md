@@ -2,105 +2,92 @@
 
 **Audit date:** 2026-12-14  
 **Branch:** `main`  
-**Audit type:** Static repository and specification consistency review  
-**Result:** Static checks passed; runtime validation remains pending.
+**Audit type:** Static repository/specification review and acceptance-schema migration record  
+**Result:** Skill specifications and acceptance definitions are present; automated execution and runtime validation remain unverified.
 
 ## 1. Scope
 
-This review checked the current repository tree, all skill entry points, all acceptance-case files, shared skill metadata and output fields, the canonical acceptance-case schema, generated case index, and project documentation.
+This review covers all 20 skill entry points, their 20 acceptance suites, the canonical acceptance-case standard, the generated case index, static validator source, validator unit-test definitions, and CI workflow configuration.
 
-It did not execute the skills inside a host agent, run media tools, or render the evaluation film.
+The acceptance-case migration was performed through repository updates. The Python validators and unit tests were authored but could not be executed in the current environment because a repository clone could not be fetched. The configured GitHub Actions workflow must run successfully before automated validation can be claimed.
 
-## 2. Verified inventory
+## 2. Repository inventory
 
-| Item | Verified |
+| Item | Current repository state |
 |---|---:|
 | Specialist skill entry points | 20 |
 | Acceptance-case files | 20 |
 | Skill-specific static design audit reports | 20 |
-| Shared required content sections | 12 of 12 in every skill |
-| Required frontmatter fields | 7 of 7 in every skill |
-| Shared output-envelope fields | 7 of 7 in every skill |
-| Acceptance-case definitions | 230 |
-| Canonical case fields present | 6 of 6 in all 230 cases |
-| Globally unique case IDs | 230 |
-| Generated index entries | 230 |
+| Required skill sections | 12 per skill |
+| Required skill metadata fields | 7 per skill |
+| Shared output-envelope fields | 7 per skill |
+| Acceptance-case definitions migrated | 230 |
+| Canonical fields per case | 6 |
+| Case result values | PASS / FAIL / BLOCKED / NOT RUN |
+| Generated case-index entries | 230 |
+| Skills still in review | 20 |
 
-The 230 acceptance cases are specifications for future execution. They are not passing test results.
+The 230 entries are test definitions. They are not 230 passing runtime tests.
 
-## 3. Cross-repository consistency
+## 3. Acceptance-case standardization
 
-The following invariants were checked:
+The new [Acceptance Case Standard](../standards/acceptance-case-standard.md) defines:
+- evaluator type: `automated`, `human`, or `hybrid`;
+- input/scenario;
+- expected behavior;
+- prohibited behavior;
+- evidence to capture;
+- result vocabulary: `PASS`, `FAIL`, `BLOCKED`, and `NOT RUN`.
 
-- One existing host AI agent remains the only reasoning agent; skills are knowledge and workflow modules.
-- The orchestrator owns lifecycle transitions, specialist routing, approvals, and recovery.
-- All 20 catalog entries have a matching `SKILL.md` and acceptance-case file.
-- All 20 skill entry points use the required metadata and shared output contract.
-- Script, subtitle, and TTS text remain separate representations.
-- Kokoro pronunciation normalization is context-aware; ambiguous tokens are not blindly expanded.
-- Visual OCR/text inspection distinguishes intended story text from suspicious generated artifacts and preserves uncertain detections for review.
-- AI-slop prevention evaluates observable craft quality rather than claiming reliable AI-authorship detection.
-- Asset discovery and rights verification are separate responsibilities.
-- AI media generation is optional and is not a mandatory external API dependency.
-- Python is for lightweight orchestration and metadata; FFmpeg is the media-processing engine.
-- CPU-only operation, sequential shot rendering, proxies, and targeted cache invalidation remain the defaults.
-- Rights and final QC gates cannot be waived by a specialist or by successful encoding alone.
-- External publishing requires explicit user authorization.
+All 20 Markdown suites have been migrated to this format while preserving their existing case IDs and test intent. The generated [acceptance-case index](../../tests/acceptance-case-index.json) records all 230 IDs and their source suites.
 
-## 4. Repository validator
+## 4. Static validation tools
 
-A standard-library-only static validator is available at:
+Two standard-library-only validators are available:
 
-[`tools/validate_skill_library.py`](../../tools/validate_skill_library.py)
+- [Skill library validator](../../tools/validate_skill_library.py) — metadata, directory/name, semantic version, required sections, output-envelope fields, and acceptance-file presence.
+- [Acceptance-case validator](../../tools/validate_acceptance_cases.py) — canonical fields, evaluator/result vocabulary, global ID uniqueness, skill paths, and index consistency.
 
-Run it from the repository root:
-
-```bash
-python tools/validate_skill_library.py
-```
-
-The validator checks:
-- skill frontmatter and allowed status values;
-- directory/name and semantic-version consistency;
-- required skill sections;
-- shared output-envelope field presence;
-- acceptance-case file presence and identifiable case headings;
-- total acceptance-case definition count.
-
-The validators do not run the acceptance cases or validate model behavior, tool availability, media quality, or licensing decisions. Its result must never be used to promote a skill to `approved`.
-
-## 5. Static automation status
-
-- A standard-library-only validator checks all skill specifications and acceptance-case file structure.
-- Unit tests for the validator cover valid metadata, malformed frontmatter, missing sections, invalid status values, and missing acceptance files.
-- A GitHub Actions workflow is configured to run the validator unit tests and static repository check on relevant changes.
-- The observed workflow attempts terminated before any job steps ran (the job reported no assigned runner). Therefore, automated CI execution is **not verified**. Do not treat those workflow attempts as passing or failing Python tests. Run both commands locally or restore a working Actions runner before relying on CI:
+Commands from the repository root:
 
 ```bash
 python -m unittest discover -s tools -p "test_*.py" -v
 python tools/validate_skill_library.py
+python tools/validate_acceptance_cases.py
 ```
 
-## 5A. Skill depth and acceptance review
+After adding, removing, or renaming a case, regenerate the index and commit the updated file:
 
-A follow-up static review is recorded in [Skill Depth and Acceptance Audit](skill-depth-and-acceptance-audit.md). It reviewed all 20 skill entry points and 230 acceptance definitions. The required specification structure and shared output envelope are present throughout. The review identified follow-up work to normalize acceptance-case fields/result vocabulary, add a host-neutral case-index validator and evaluation record flow, and reduce the orchestrator's always-loaded context by moving detailed material into on-demand references. These are design improvements; no acceptance case was executed or passed by this review.
+```bash
+python tools/validate_acceptance_cases.py --write-index
+```
+
+These tools are static validators. They do not run the AI agent, judge story or visual quality, verify asset licenses, render video, or promote a skill to `approved`.
+
+## 5. CI configuration and execution status
+
+The GitHub Actions workflow is configured to:
+1. run the Python unit-test suite;
+2. validate the skill library;
+3. validate the acceptance-case schema and generated index.
+
+An earlier workflow attempt had no assigned runner and terminated before job steps. The updated workflow has not yet been confirmed by an actual successful run. Therefore CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
 
 ## 6. Remaining release blockers
 
-CineForge is not yet a runtime-ready production system. The following work still requires a selected host agent and target environment:
-
-1. Load skills through a real host-agent adapter and verify selective skill loading.
-2. Execute the 230 acceptance cases against the host agent; record pass/fail evidence and regressions.
-3. Verify project JSON creation, updates, versioning, recovery, and resume behavior.
-4. Run the reference evaluation film end to end.
-5. Benchmark FFmpeg, Kokoro, OCR, disk use, CPU, and RAM on the actual 2-vCPU/6-GB environment.
-6. Verify that all media assets have documented rights compatible with the intended commercial use.
-7. Inspect actual rendered exports and audio; static documents cannot prove visual or sound quality.
-8. Promote skills individually only after their direct and integration tests pass.
+1. Run the unit tests and both static validators in a working environment or successful CI runner.
+2. Reduce the orchestrator's always-loaded context by moving detailed stage material into on-demand references, without removing authority, approval, or recovery safeguards.
+3. Select a host agent and implement a real adapter for selective skill loading.
+4. Execute the 230 acceptance cases and record evidence using the evaluation run report template.
+5. Test cross-skill artifact handoffs, revision invalidation, project JSON persistence, recovery, and resume.
+6. Run the reference film through the full production lifecycle.
+7. Benchmark FFmpeg, Kokoro, OCR, disk, CPU, RAM, and render time on the actual 2-vCPU/6-GB target environment.
+8. Inspect real exports and verify commercial rights/attribution for every third-party asset.
 
 ## 7. Final decision
 
-**Static specification library: ready for host-agent integration testing.**  
-**Runtime and production release: not yet approved.**
+**Skill specification library:** structurally documented and ready for host-agent integration testing.  
+**Acceptance definitions:** standardized and indexed; execution evidence is pending.  
+**Runtime and production release:** not approved.
 
-Keep all skill statuses at `review` until runtime evidence exists. Do not describe the 230 acceptance definitions as passed tests, and do not promise a render-time target before benchmarking the actual environment.
+Keep all 20 skill statuses at `review` until direct, integration, and end-to-end evidence exists. Never treat a test definition, case index, or static validation as proof of runtime behavior.
