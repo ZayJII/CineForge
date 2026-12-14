@@ -30,6 +30,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 |---|---|---|
 | [python-media-automation](engineering/python-media-automation/SKILL.md) | review | Manages project JSON, manifests, safe file operations, and lightweight orchestration |
 | [ffmpeg-video-engineering](engineering/ffmpeg-video-engineering/SKILL.md) | review | Plans and validates FFmpeg shot rendering, audio/video assembly, and encoding |
+| [render-cache-and-resource-optimization](engineering/render-cache-and-resource-optimization/SKILL.md) | review | Manages cache identity, targeted invalidation, proxies, and resource use |
 
 ## Asset intelligence
 
@@ -86,6 +87,7 @@ Before adding a skill:
 - [AI Media Production design audit](../docs/audits/ai-media-production-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Python Media Automation design audit](../docs/audits/python-media-automation-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [FFmpeg Video Engineering design audit](../docs/audits/ffmpeg-video-engineering-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Render Cache and Resource Optimization design audit](../docs/audits/render-cache-and-resource-optimization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
