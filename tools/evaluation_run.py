@@ -78,8 +78,6 @@ def record_result(run_path: Path, scenario_id: str, status: str, observed: str,
         raise ValueError("observed behavior or the exact blocker must be recorded")
     if status in {"PASS", "FAIL"} and (not evidence or not reviewer.strip()):
         raise ValueError("PASS/FAIL requires at least one evidence item and a reviewer")
-    if status == "BLOCKED" and not observed.strip():
-        raise ValueError("BLOCKED requires the exact blocker in observed")
     run = load_json(run_path)
     target = next((item for item in run["scenario_results"]
                    if item["scenario_id"] == scenario_id), None)
