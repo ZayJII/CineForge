@@ -18,7 +18,9 @@
       ],
       "depends_on": [
         "scr_unasked_v1",
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive",
+        "chr_mara"
       ],
       "render_id": "rnd_001_v1",
       "render_status": "approved"
@@ -40,7 +42,9 @@
       ],
       "depends_on": [
         "scr_unasked_v1",
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive",
+        "chr_mara"
       ],
       "render_id": "rnd_002_v1",
       "render_status": "approved"
@@ -59,7 +63,8 @@
         "ast_intentional_signage"
       ],
       "depends_on": [
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive"
       ],
       "render_id": "rnd_003_v1",
       "render_status": "approved"
@@ -81,7 +86,9 @@
       ],
       "depends_on": [
         "scr_unasked_v1",
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive",
+        "chr_mara"
       ],
       "render_id": "rnd_004_v1",
       "render_status": "approved"
@@ -100,7 +107,8 @@
         "ast_suspicious_text"
       ],
       "depends_on": [
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive"
       ],
       "render_id": "rnd_005_v1",
       "render_status": "review"
@@ -122,7 +130,9 @@
       ],
       "depends_on": [
         "scr_unasked_v1",
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive",
+        "chr_mara"
       ],
       "render_id": "rnd_006_v1",
       "render_status": "approved"
@@ -145,7 +155,9 @@
       "depends_on": [
         "scr_unasked_v1",
         "dec_visual_v1",
-        "aud_cue_click"
+        "aud_cue_click",
+        "loc_archive",
+        "chr_mara"
       ],
       "render_id": "rnd_007_v1",
       "render_status": "review"
@@ -169,7 +181,9 @@
       ],
       "depends_on": [
         "scr_unasked_v1",
-        "dec_visual_v1"
+        "dec_visual_v1",
+        "loc_archive",
+        "chr_mara"
       ],
       "render_id": "rnd_008_v1",
       "render_status": "draft"
