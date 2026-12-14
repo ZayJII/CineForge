@@ -21,7 +21,7 @@ excludes:
 
 Cinematography turns dramatic intent into a coherent visual experience. It chooses where the audience looks, how much spatial information is shown, how subjects relate to their environment, and how light, contrast, color, and movement support the scene.
 
-This skill provides camera and lighting judgment without requiring a physical camera or a 3D renderer. In CineForge, camera movement may be expressed through a real camera, stock footage selection, still-image reframing, or lightweight FFmpeg transforms where appropriate.
+This skill provides camera and lighting judgment without requiring a physical camera or a 3D renderer. It consumes scene staging from `directing-and-storyboarding` and coordinates style constraints with `production-design-and-visual-bible`. In CineForge, camera movement may be expressed through a real camera, stock footage selection, still-image reframing, or lightweight FFmpeg transforms where appropriate.
 
 ### Owns
 - shot size, framing, angle, composition, visual hierarchy, and lens language;
