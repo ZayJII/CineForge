@@ -6,7 +6,7 @@ CineForge is designed to help an existing AI agent plan, create, produce, review
 
 The goal is not to build another video editor or require a collection of external AI agents. CineForge gives one capable host agent the filmmaking knowledge, structured workflows, decision rules, and quality standards it needs to work like a disciplined film-production team.
 
-> **Project status:** Early design and foundation. The architecture and skills described here are goals and planned components, not claims that they are already implemented.
+> **Project status:** The architecture and 20 specialist skill specifications are drafted, indexed, and statically audited. Runtime integration, acceptance-test execution, and target-environment benchmarks are still pending.
 
 ## Vision
 
@@ -29,13 +29,14 @@ CineForge is intended for narrative filmmaking: horror, mystery, thriller, drama
 
 ## Intended production workflow
 
+0. **Brief** — capture the user's intent, audience, language, duration, format, constraints, and available capabilities.
 1. **Development** — premise, genre, theme, conflict, characters, and ending.
 2. **Screenwriting** — synopsis, treatment, screenplay, dialogue, and revisions.
 3. **Pre-production** — character, location, and visual bibles; storyboard; shot list; and audio plan.
 4. **Asset acquisition and creation** — research licensed stock media, prepare original assets, and use media-generation capabilities only when available.
 5. **Shot production** — composition, framing, timing, camera movement, and continuity.
 6. **Post-production** — editing, compositing, color, dialogue, sound design, music, subtitles, and finishing.
-7. **Quality control** — narrative, visual artifacts, unwanted text, continuity, pronunciation, audio, synchronization, licensing, and technical checks.
+7. **Final quality control** — narrative, visual artifacts, unwanted text, continuity, pronunciation, audio, synchronization, licensing, and technical checks.
 8. **Delivery** — masters, platform-specific versions, trailers, posters, and publishing materials.
 
 ## Skill architecture
@@ -61,7 +62,7 @@ The initial engineering direction prioritizes a modest CPU-only environment:
 - **FFmpeg** as the primary media rendering and processing engine.
 - **Python** for orchestration, asset management, validation, and automation.
 - **Pillow** for lightweight image processing.
-- **SQLite and/or JSON** for project metadata, manifests, and asset records.
+- **JSON and local files first** for project metadata, manifests, and asset records; adopt SQLite only when project scale or transactional needs justify it.
 - **Kokoro TTS** as the planned voice-generation path, subject to compatibility and performance testing in the target environment.
 - **Rules-first speech preprocessing** for numbers, dates, units, multipliers, acronyms, abbreviations, names, and context-sensitive terms; optional lightweight G2P or phoneme overrides only where the selected Kokoro runtime supports them.
 - **Separate text representations:** preserve `script_text` as authored, `subtitle_text` as displayed, and `tts_text` as the normalized text sent to speech synthesis. For example, `10x` may remain `10x` in a subtitle while becoming `ten times` in TTS when that is the intended meaning.
@@ -192,6 +193,8 @@ CineForge/
 │   ├── architecture/
 │   ├── standards/
 │   └── audits/
+├── tools/
+│   └── validate_skill_library.py
 └── skills/
     ├── core/
     ├── story/
@@ -202,7 +205,7 @@ CineForge/
     └── quality/
 ```
 
-Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples in their entry point. Audit reports record static specification checks separately from runtime test execution.
+Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples. Run `python tools/validate_skill_library.py` from the repository root to check skill metadata, required sections, shared output fields, and test-file presence. This validator checks static structure only; it does not execute the acceptance cases or approve runtime behavior.
 
 ## Contributing
 
