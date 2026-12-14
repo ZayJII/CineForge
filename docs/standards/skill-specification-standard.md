@@ -110,7 +110,7 @@ Include at least one representative worked example for substantial skills. Where
 List reliable sources used for technical, factual, legal, or specialist claims. Include titles and URLs where available, access dates for changing sources, and notes where a reference supports only part of a claim. Do not invent citations.
 
 ### 5.12 Evaluation
-Define test cases and expected behavior. Include normal cases, edge cases, failure cases, and regression cases for known defects.
+Define normal, edge, failure, and regression cases using the [CineForge Acceptance Case Standard](acceptance-case-standard.md). Every case must state its input/scenario, expected behavior, prohibited behavior, evidence, and evaluator type.
 
 ## 6. Input and output contract
 
