@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prj_unasked_question",
+  "title": "The Unasked Question",
+  "created_at": "2026-12-15T00:00:00Z",
+  "updated_at": "2026-12-15T00:00:00Z",
+  "status": "active",
+  "current_stage": 5,
+  "brief": {
+    "genre": ["mystery", "psychological suspense"],
+    "language": "en-US",
+    "audience": "general online audience",
+    "duration_seconds_target": 90,
+    "duration_profile": "SHORT",
+    "primary_output": {"aspect_ratio": "16:9", "width": 1920, "height": 1080, "fps": 24},
+    "secondary_output": null,
+    "distribution_intent": "commercial online publication",
+    "resource_constraints": {"cpu": "2 vCPU", "memory": "6 GB RAM", "gpu": false}
+  },
+  "canonical_records": {
+    "decisions": "decisions/decisions.json",
+    "screenplay": "story/screenplay.json",
+    "characters": "story/characters.json",
+    "locations": "story/locations.json",
+    "shots": "production/shots.json",
+    "assets": "assets/assets.json",
+    "dialogue": "audio/dialogue.json",
+    "pronunciation_lexicon": "audio/pronunciation-lexicon.json",
+    "audio_plan": "audio/audio-plan.json",
+    "expected_qc": "qc/expected-findings.json",
+    "evaluation_manifest": "evaluation/manifest.json"
+  },
+  "pending_approvals": ["visual_revision_v2", "final_cut_v1", "delivery_package_v1"],
+  "blocking_findings": ["qcf_unverified_asset"],
+  "notes": [
+    "Fixture snapshot represents an in-progress project; it is not an approved final film.",
+    "The project must remain blocked for commercial delivery while ast_unverified_stock has unknown rights."
+  ]
+}
