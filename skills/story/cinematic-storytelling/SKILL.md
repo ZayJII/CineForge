@@ -62,13 +62,14 @@ Do not load for a narrow spelling fix, screenplay formatting question, camera-on
 
 | Input | Requirement | Use |
 |---|---|---|
-| `project_id` / `task_id` | Required for tracked project work | Link story artifacts and revisions |
+| `project_id` | Required for tracked project work | Link story artifacts and revisions |
+| `task_id` | Required for tracked project work | Trace the current task |
 | `user_intent` | Required | What the user wants the audience to experience |
 | Genre and tone | Required if already decided; otherwise propose options | Set audience expectations |
 | Duration / format | Required when known | Control complexity, number of turns, and scale |
 | Audience / language | Optional but important | Calibrate clarity, cultural context, and dialogue needs |
-| Creative constraints | Required when relevant | Budget, cast, locations, content limits, production capabilities |
-| Approved decisions | Required if they exist | Preserve premise, characters, ending, and tone choices |
+| `creative_constraints` | Required when relevant | Budget, cast, locations, content limits, production capabilities |
+| `approved_decisions` | Required if they exist | Preserve premise, characters, ending, and tone choices |
 | Existing story artifacts | Required when revising | Avoid contradicting prior work |
 | Previous findings | Optional | Resolve known story logic or originality problems |
 
