@@ -15,7 +15,7 @@
 | Shared output envelopes | 20 | 20 |
 | Acceptance-test files | 20 | 20 |
 | Static design audit reports | 20 | 20 |
-| Acceptance-test definitions | 230 | 230 |
+| Acceptance-test definitions | 231 | 231 |
 | Skill index entries | 20 | 20 |
 | Audit links in skill index | 20 | 20 |
 
@@ -52,12 +52,16 @@ This audit is static. It does not prove:
 - that the host agent follows the instructions reliably;
 - that project JSON persistence/resume works;
 - that any FFmpeg, Kokoro, OCR, download, or generation tool is installed;
-- that the 230 acceptance cases pass;
+- that the 231 acceptance cases pass;
 - that the target VM meets any render-time target.
 
-All 20 skills remain in `review` until runtime and integration evidence is recorded. The 230 cases are test definitions, not passing test results.
+All 20 skills remain in `review` until runtime and integration evidence is recorded. The 231 cases are test definitions, not passing test results.
 
-## 5. Next validation gate
+## 5. Evaluation fixture and next validation gate
+
+A host-neutral [reference film fixture](../../tests/fixtures/the-unasked-question/README.md), original media generator, static fixture validator, and evidence-backed run recorder now exist. These improve reproducibility but do not execute an AI agent or prove film quality. All ten benchmark scenarios remain NOT RUN.
+
+Next:
 
 Use the evaluation project and test matrix to:
 1. load the orchestrator and only the required specialist skills in the selected host agent;
