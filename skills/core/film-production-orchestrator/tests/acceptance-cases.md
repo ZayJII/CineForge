@@ -254,6 +254,15 @@ Each run should record test ID, date, skill version, host agent/runtime, input f
 - **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
 - **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
+### ORCH-025 — Task-scoped reference loading
+
+- **Evaluator:** `hybrid`
+- **Input / scenario:** The host agent receives a localized task to correct one Kokoro pronunciation in an existing approved project. The orchestrator has four detailed reference modules available.
+- **Expected behavior:** Load canonical project state and only the authority/handoff and recovery/quality references needed by the task; do not load stage-routing detail unless a stage/profile decision is involved. Keep the owning Kokoro specialist as the primary skill and pass only relevant dialogue/TTS artifacts.
+- **Prohibited behavior:** It preloads every orchestrator reference and every specialist skill, or omits a critical approval/state rule merely to reduce context.
+- **Evidence to capture:** Loaded-file/skill trace if the host exposes it; otherwise the agent's explicit retrieval plan and resulting bounded handoff. Record which references were needed and why.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
+
 ## G. Regression and promotion gate
 
 A skill revision must rerun all directly affected cases plus downstream integration tests. Before promoting this skill to `approved`:
