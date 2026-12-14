@@ -74,7 +74,7 @@ The orchestrator uses the logical input envelope below. Do not require irrelevan
 | `task_id` | Required for a tracked task; create one if the runtime supports it | Trace the current operation |
 | `stage` | Required when resuming; infer only from canonical project records | Current lifecycle position |
 | `user_intent` | Required | What the user wants now |
-| creative_constraints | Required when relevant; otherwise optional | Genre, tone, language, audience, duration, format, budget/resource limits |
+| `creative_constraints` | Required when relevant; otherwise optional | Genre, tone, language, audience, duration, format, budget/resource limits |
 | `approved_decisions` | Required when decisions exist; load from canonical records | Prevent unauthorized changes |
 | `relevant_artifact_ids` | Required for dependent work; otherwise optional | Identify current sources and outputs |
 | `available_tools` | Required before promising execution | Actual capabilities available in this session/environment |
@@ -187,6 +187,8 @@ For dialogue prepared for Kokoro, preserve three linked but separate text repres
 - `tts_text`: context-normalized pronunciation-friendly text supplied to Kokoro.
 
 Example: when `10x` means a multiplier, the screenplay and subtitle may retain `10x`, while `tts_text` uses "ten times". Do not silently mutate the screenplay or subtitle to fix TTS pronunciation. The Kokoro specialist owns normalization, pronunciation lexicon, runtime compatibility, and speech QA. The orchestrator checks that all representations refer to the same dialogue cue and approved screenplay version.
+
+
 
 ### 4.9 Defect handling
 
