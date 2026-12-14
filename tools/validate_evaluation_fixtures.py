@@ -54,6 +54,10 @@ def validate_fixture(root: Path) -> list[str]:
         errors.append("fixture project must start active")
     if project.get("current_stage") not in EXPECTED_STAGES:
         errors.append("current_stage must be an integer from 0 through 8")
+    if "visual_revision_v2" not in project.get("pending_approvals", []):
+        errors.append("unapproved visual revision must remain in pending_approvals")
+    if "qcf_unverified_asset" not in project.get("blocking_findings", []):
+        errors.append("unverified asset must remain a project-level blocker")
     for key, relative in project.get("canonical_records", {}).items():
         if not (root / relative).is_file():
             errors.append(f"canonical record '{key}' does not exist: {relative}")
@@ -115,6 +119,8 @@ def validate_fixture(root: Path) -> list[str]:
     unverified = [a for a in asset_items if a.get("rights_status") != "verified"]
     if not any(a.get("asset_id") == "ast_unverified_stock" for a in unverified):
         errors.append("the deliberately unverified asset must remain unverified")
+    if not any("ast_unverified_stock" in shot.get("asset_ids", []) for shot in shot_items):
+        errors.append("the unverified asset must be linked to a candidate shot for the rights-gate test")
     for asset in asset_items:
         if asset.get("rights_status") == "verified":
             license_data = asset.get("license", {})
@@ -166,8 +172,10 @@ def validate_fixture(root: Path) -> list[str]:
     run_ids = [item.get("scenario_id") for item in run_scenarios]
     if set(run_ids) != EXPECTED_SCENARIOS or len(run_ids) != len(EXPECTED_SCENARIOS):
         errors.append("initial run record must contain EV-001 through EV-010 exactly once")
-    if run.get("overall_result") != "NOT RUN" or run.get("release_recommendation") != "NOT RUN":
+    if run.get("overall_result") != "NOT RUN" or run.get("overall_test_result") != "NOT RUN" or run.get("release_recommendation") != "NOT RUN":
         errors.append("initial run record must remain NOT RUN")
+    if run.get("counts") != {"PASS": 0, "FAIL": 0, "BLOCKED": 0, "NOT RUN": 10}:
+        errors.append("initial run record counts must show ten NOT RUN scenarios and zero executed cases")
     if any(item.get("status") != "NOT RUN" for item in run_scenarios):
         errors.append("initial run scenarios must all remain NOT RUN")
 
