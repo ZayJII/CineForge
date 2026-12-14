@@ -57,7 +57,9 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [production-design-and-visual-bible](visual/production-design-and-visual-bible/SKILL.md) | review | Defines visual identity, character/location references, and mixed-media rules |
 | [film-editing](visual/film-editing/SKILL.md) | review | Assembles shots into a coherent film through sequence, rhythm, and pacing |
 
-The `film-production-orchestrator` entry point is now split into a compact activation skill and four task-scoped reference modules. The references are not separate skills or agents; a host should load only the modules relevant to the current task. This selective-loading behavior still needs runtime verification.\n\n## Current implementation maturity
+The `film-production-orchestrator` entry point is now split into a compact activation skill and four task-scoped reference modules. The references are not separate skills or agents; a host should load only the modules relevant to the current task. This selective-loading behavior still needs runtime verification.
+
+## Current implementation maturity
 
 All 20 skills in the catalog now have:
 - a `SKILL.md` entry point following the shared skill specification standard;
@@ -79,7 +81,8 @@ Before adding a skill:
 
 ## Audit records
 
-- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — static review of all 20 skill specifications, 231 acceptance-case definitions, and release blockers.\n- [Evaluation Fixture and Recorder Audit](../docs/audits/evaluation-fixture-and-runner-audit.md) — static review of the reference-film fixture and evidence recorder.
+- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — static review of all 20 skill specifications, 231 acceptance-case definitions, and release blockers.
+- [Evaluation Fixture and Recorder Audit](../docs/audits/evaluation-fixture-and-runner-audit.md) — static review of the reference-film fixture and evidence recorder.
 
 - [Skill Library Integration Audit](../docs/audits/skill-library-integration-audit.md) — cross-skill inventory, interface, and dependency checks; runtime tests remain pending.
 - [Host Agent Integration Guide Audit](../docs/audits/host-agent-integration-guide-audit.md) — static integration contract checks; adapter tests remain pending.
