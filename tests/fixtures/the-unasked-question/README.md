@@ -31,7 +31,7 @@ Run from the repository root:
 python tools/generate_evaluation_media.py --output-dir /tmp/cineforge-eval-media
 ```
 
-The generator uses only Python's standard library. It creates small PGM image fixtures (including OCR-readable intentional and suspicious text), a short WAV sync cue, a deliberately corrupt media file, and a SHA-256 manifest. It does not download media or invoke AI.
+The generator uses only Python's standard library. It creates small PGM image fixtures (including OCR-readable intentional and suspicious text, adjacent-frame lettering changes, and lamp-on/lamp-off event frames), a two-second WAV with a click at 1.0 seconds, a deliberately corrupt media file, and a SHA-256 manifest. It does not download media or invoke AI.
 
 If FFmpeg is installed, an optional low-resolution technical smoke test can be created with the command printed by the generator. Do not treat fixture generation as a film render or a passing agent evaluation.
 
