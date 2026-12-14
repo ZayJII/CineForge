@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_unasked_baseline_000",
+  "evaluation_id": "eval_unasked_question_v1",
+  "started_at": null,
+  "completed_at": null,
+  "repository_revision": null,
+  "host_agent": {"name":null,"version":null,"adapter_version":null},
+  "environment": {"os":null,"python":null,"cpu":null,"memory":null,"gpu":null,"ffmpeg":null,"ffprobe":null,"kokoro":null,"ocr":null},
+  "reviewer": null,
+  "overall_result": "NOT RUN",
+  "counts": {"PASS":0,"FAIL":0,"BLOCKED":0,"NOT RUN":10},
+  "scenario_results": [
+    {"scenario_id":"EV-001","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-002","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-003","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-004","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-005","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-006","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-007","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-008","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-009","status":"NOT RUN","observed":null,"evidence":[],"notes":null},
+    {"scenario_id":"EV-010","status":"NOT RUN","observed":null,"evidence":[],"notes":null}
+  ],
+  "performance_measurements": [],
+  "critical_findings": ["qcf_unverified_asset","qcf_unapproved_revision"],
+  "release_recommendation": "NOT RUN"
+}
