@@ -73,16 +73,16 @@ All 20 entry points contain the required purpose/boundaries, activation conditio
 
 Some tests are qualitative and correctly remain human- or hybrid-evaluated rather than being forced into brittle keyword assertions. The schema migration and static index validation do not constitute behavioral test execution.
 
-### F-03 — No acceptance execution harness exists yet
+### F-03 — Host-neutral evaluation fixture and evidence recorder implemented; host invocation adapter remains open
 
 **Severity:** High  
-The repository contains test definitions, but no host-agent evaluation runner that loads a skill, supplies a fixture, captures the response/tool trace, and records a result against a case. The report template helps document manual runs but does not execute them.
+**Disposition: Partially implemented.** The repository now contains the original [The Unasked Question fixture](../../tests/fixtures/the-unasked-question/README.md), a ten-scenario manifest, original-media generator, fixture-integrity validator, and a standard-library evidence recorder that initializes runs, records reviewer/evidence-backed scenario outcomes, and aggregates suite/release status. Seven fixture-validator tests and seven run-recorder tests are defined. These tools do not invoke an AI host, capture native tool traces, or judge creative media.
 
-**Required improvement:**
-- First build a host-neutral test-run record format and a small case-index/validation utility.
-- Add an adapter boundary for the selected host agent; do not invent a vendor-specific runner before the host is selected.
-- Support manual review for story, performance, image, and audio judgments.
+**Remaining work:**
+- Select the actual host agent/runtime and implement a thin adapter that records skill loads, prompts/handoffs, tool invocations, artifact IDs, and raw evidence references.
+- Run the ten benchmark scenarios and the 231 skill acceptance cases; retain manual review for story, performance, image, and audio judgments.
 - Record model/runtime/version, skill versions, fixture IDs, evidence, reviewer, and regression links.
+- Execute the recorder/validator unit tests in a working Python environment or successful CI runner.
 
 ### F-04 — The orchestrator entry point is disproportionately large
 
@@ -156,9 +156,10 @@ The orchestrator context split is now implemented and statically audited:
 4. Acceptance coverage increased from 24 to 25 cases with ORCH-025 for selective reference loading.
 
 Remaining work, in order:
-1. Create host-neutral evaluation fixtures and repeatable run records for the reference short film and cross-skill handoffs.
-2. Select the host agent and implement its adapter only after its loading/tool contract is known.
-3. Execute direct and integration evaluations, then benchmark actual context use, Kokoro, FFmpeg, OCR, CPU, RAM, disk, and render time on the target environment.
+1. Select the host agent and implement its adapter only after its loading/tool contract is known.
+2. Execute the 231 skill acceptance cases and ten reference-film scenarios; record evidence and repair defects.
+3. Benchmark actual context use, Kokoro, FFmpeg, OCR, CPU, RAM, disk, and render time on the target environment.
+4. Complete a real short-film delivery and final-QC review before any skill promotion.
 
 ## 6. Audit decision
 
@@ -167,4 +168,4 @@ Remaining work, in order:
 **Runtime readiness:** not established.  
 **Skill approval:** none; all 20 remain `review`.
 
-The next implementation task should be creating host-neutral evaluation fixtures and a repeatable run-record workflow, then selecting and validating the host-agent adapter.
+The host-neutral fixture and run-record workflow are now present. The next critical dependency is choosing the host agent so a real adapter and behavioral evaluation can be implemented; this decision cannot be safely guessed from a vendor-neutral repository.
