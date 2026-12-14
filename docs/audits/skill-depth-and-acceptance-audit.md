@@ -76,7 +76,7 @@ Some tests are qualitative and correctly remain human- or hybrid-evaluated rathe
 ### F-03 — Host-neutral evaluation fixture and evidence recorder implemented; host invocation adapter remains open
 
 **Severity:** High  
-**Disposition: Partially implemented.** The repository now contains the original [The Unasked Question fixture](../../tests/fixtures/the-unasked-question/README.md), a ten-scenario manifest, original-media generator, fixture-integrity validator, and a standard-library evidence recorder that initializes runs, records reviewer/evidence-backed scenario outcomes, and aggregates suite/release status. Seven fixture-validator tests, eight run-recorder tests, and four media-generator tests are defined. These tools do not invoke an AI host, capture native tool traces, or judge creative media.
+**Disposition: Partially implemented.** The repository now contains the original [The Unasked Question fixture](../../tests/fixtures/the-unasked-question/README.md), a ten-scenario manifest, original-media generator, fixture-integrity validator, and a standard-library evidence recorder that initializes runs, records reviewer/evidence-backed scenario outcomes, and aggregates suite/release status. Eight fixture-validator tests, eight run-recorder tests, and four media-generator tests are defined. These tools do not invoke an AI host, capture native tool traces, or judge creative media.
 
 **Remaining work:**
 - Select the actual host agent/runtime and implement a thin adapter that records skill loads, prompts/handoffs, tool invocations, artifact IDs, and raw evidence references.
