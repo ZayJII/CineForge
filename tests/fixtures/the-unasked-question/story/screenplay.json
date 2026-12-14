@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "screenplay_id": "scr_unasked_v1",
+  "version": 1,
+  "language": "en-US",
+  "status": "approved",
+  "title": "The Unasked Question",
+  "logline": "A night-shift archivist finds a recording that answers a question she has not asked yet.",
+  "scenes": [
+    {
+      "scene_id": "scn_01",
+      "heading": "INT. MUNICIPAL ARCHIVE - NIGHT",
+      "purpose": "Establish routine, isolation, and the archive's physical rules.",
+      "action": "Mara closes a ledger, checks the wall clock, and notices a cassette on a desk that was empty moments earlier.",
+      "dialogue_ids": [],
+      "shot_ids": ["sht_001", "sht_002", "sht_003"]
+    },
+    {
+      "scene_id": "scn_02",
+      "heading": "INT. RECORDING BOOTH - NIGHT",
+      "purpose": "Introduce the impossible message without explaining it.",
+      "action": "The tape plays a calm voice describing a small action Mara has not yet taken. The counter advances while the room remains still.",
+      "dialogue_ids": ["dlg_001", "dlg_002"],
+      "shot_ids": ["sht_004", "sht_005", "sht_006"]
+    },
+    {
+      "scene_id": "scn_03",
+      "heading": "INT. MUNICIPAL ARCHIVE - NIGHT",
+      "purpose": "Deliver a visual payoff and leave one precise unanswered question.",
+      "action": "Mara finds a handwritten label on the cassette case. The booth light turns off behind her, though she never touched the switch.",
+      "dialogue_ids": ["dlg_003"],
+      "shot_ids": ["sht_007", "sht_008"]
+    }
+  ]
+}
