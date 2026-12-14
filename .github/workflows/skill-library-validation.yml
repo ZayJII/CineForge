@@ -7,11 +7,19 @@ on:
       - "skills/**"
       - "tools/validate_skill_library.py"
       - "tools/test_validate_skill_library.py"
+      - "tools/validate_acceptance_cases.py"
+      - "tools/test_validate_acceptance_cases.py"
+      - "tests/**"
+      - "docs/standards/acceptance-case-standard.md"
       - ".github/workflows/skill-library-validation.yml"
   pull_request:
     paths:
       - "skills/**"
       - "tools/validate_skill_library.py"
+      - "tools/validate_acceptance_cases.py"
+      - "tools/test_validate_acceptance_cases.py"
+      - "tests/**"
+      - "docs/standards/acceptance-case-standard.md"
       - ".github/workflows/skill-library-validation.yml"
   workflow_dispatch:
 
@@ -37,3 +45,6 @@ jobs:
 
       - name: Run static skill-library validator
         run: python tools/validate_skill_library.py
+
+      - name: Run acceptance-case schema and index validator
+        run: python tools/validate_acceptance_cases.py
