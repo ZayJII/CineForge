@@ -6,7 +6,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 
 | Skill | Status | Responsibility |
 |---|---|---|
-| [film-production-orchestrator](core/film-production-orchestrator/SKILL.md) | review | Coordinates project stages, approvals, specialist routing, state, handoffs, and recovery |
+| [film-production-orchestrator](core/film-production-orchestrator/SKILL.md) | review | Coordinates project stages, approvals, specialist routing, state, handoffs, and recovery; loads detailed references only when needed |
 
 ## Story and direction
 
@@ -57,14 +57,14 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [production-design-and-visual-bible](visual/production-design-and-visual-bible/SKILL.md) | review | Defines visual identity, character/location references, and mixed-media rules |
 | [film-editing](visual/film-editing/SKILL.md) | review | Assembles shots into a coherent film through sequence, rhythm, and pacing |
 
-## Current implementation maturity
+The `film-production-orchestrator` entry point is now split into a compact activation skill and four task-scoped reference modules. The references are not separate skills or agents; a host should load only the modules relevant to the current task. This selective-loading behavior still needs runtime verification.\n\n## Current implementation maturity
 
 All 20 skills in the catalog now have:
-- a `SKILL.md` entry point with the required 12-section specification;
+- a `SKILL.md` entry point following the shared skill specification standard;
 - a dedicated acceptance-test file;
 - a static design audit report.
 
-The repository currently contains **230 acceptance-test definitions** across the 20 skills. All cases now use the canonical six-field schema and are listed in [`tests/acceptance-case-index.json`](../tests/acceptance-case-index.json). These are test definitions, not 230 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
+The repository currently contains **231 acceptance-test definitions** across the 20 skills. All cases now use the canonical six-field schema and are listed in [`tests/acceptance-case-index.json`](../tests/acceptance-case-index.json). These are test definitions, not 231 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
 
 The only optional specialist is `ai-media-production`. It requires an actual image/video generation capability from the host agent and is not a dependency of the core system.
 
@@ -79,7 +79,7 @@ Before adding a skill:
 
 ## Audit records
 
-- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — final static review of all 20 skill specifications and 230 acceptance-case definitions; runtime release blockers remain documented.
+- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — final static review of all 20 skill specifications and 231 acceptance-case definitions; runtime release blockers remain documented.
 
 - [Skill Library Integration Audit](../docs/audits/skill-library-integration-audit.md) — cross-skill inventory, interface, and dependency checks; runtime tests remain pending.
 - [Host Agent Integration Guide Audit](../docs/audits/host-agent-integration-guide-audit.md) — static integration contract checks; adapter tests remain pending.
