@@ -106,7 +106,7 @@ Before adding a skill:
 
 ## Static validation and evaluation records
 
-Run `python -m unittest discover -s tools -p "test_*.py" -v` to test the validator, then `python tools/validate_skill_library.py` to check metadata, required sections, output-envelope fields, and acceptance-case files. GitHub Actions is configured to run both checks on relevant changes. These are static checks, not execution of the 230 skill acceptance cases.
+Run `python -m unittest discover -s tools -p "test_*.py" -v` to test the validator, then `python tools/validate_skill_library.py` to check metadata, required sections, output-envelope fields, and acceptance-case files. GitHub Actions is configured to run both checks on relevant changes, but the observed workflow attempts ended before any job steps ran because no runner was assigned. CI execution is therefore unverified; do not treat those attempts as test results. These are static checks, not execution of the 230 skill acceptance cases.
 
 Use the [Evaluation Run Report Template](../docs/standards/evaluation-run-report-template.md) to record actual skill, integration, and end-to-end test evidence. A test definition or static check must never be reported as a runtime pass.
 
