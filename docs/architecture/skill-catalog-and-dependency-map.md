@@ -24,7 +24,7 @@ The inventory below is a design target. A skill is not implemented merely becaus
 |---|---|---|
 | film-production-orchestrator | Project lifecycle, stage gates, approvals, skill selection, handoffs, project-state updates, recovery routing | Specialist creative craft, media rendering implementation, overriding user decisions |
 
-This is the control skill. It should be implemented first, but it must remain small enough to coordinate rather than duplicate every specialist's knowledge.
+This is the control skill. Its always-loaded entry point must stay concise and coordinate rather than duplicate specialist knowledge. Detailed stage, authority, recovery, and QC procedures may live in task-scoped reference files inside the skill; the host loads only the references required by the current task. References do not create new skills or independent agents.
 
 ## 3. Story and direction skills
 
