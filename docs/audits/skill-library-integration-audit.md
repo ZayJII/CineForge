@@ -19,7 +19,7 @@
 | Skill index entries | 20 | 20 |
 | Audit links in skill index | 20 | 20 |
 
-All skill frontmatter records use version `0.1.0` and status `review`. Every entry point contains all 13 required skill-specification sections and the shared output envelope fields.
+Nineteen specialist frontmatter records use version `0.1.0`; `film-production-orchestrator` is version `0.2.0`. All 20 remain status `review`. Every entry point contains all 13 required skill-specification sections and the shared output envelope fields.
 
 ## 2. Cross-skill interface checks
 
