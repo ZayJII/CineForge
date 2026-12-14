@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "language": "en-US",
+  "dialogue": [
+    {
+      "dialogue_id":"dlg_001",
+      "character_id":"chr_mara",
+      "script_text":"The signal is 10x stronger than yesterday.",
+      "subtitle_text":"The signal is 10x stronger than yesterday.",
+      "tts_text":"The signal is ten times stronger than yesterday.",
+      "meaning":"10x is a multiplier, not a spoken letter x.",
+      "status":"approved"
+    },
+    {
+      "dialogue_id":"dlg_002",
+      "character_id":"chr_mara",
+      "script_text":"It says the file was moved 3 km east.",
+      "subtitle_text":"It says the file was moved 3 km east.",
+      "tts_text":"It says the file was moved three kilometers east.",
+      "meaning":"3 km is a distance.",
+      "status":"approved"
+    },
+    {
+      "dialogue_id":"dlg_003",
+      "character_id":"chr_mara",
+      "script_text":"Dr. Vale? No. That's not my name.",
+      "subtitle_text":"Dr. Vale? No. That's not my name.",
+      "tts_text":"Doctor Vale? No. That's not my name.",
+      "meaning":"Dr. is a title abbreviation in this context.",
+      "status":"approved"
+    }
+  ]
+}
