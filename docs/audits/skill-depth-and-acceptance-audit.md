@@ -28,7 +28,7 @@ This was a repository/document review. It did not execute an AI host agent, run 
 | Required specification sections | 12/12 in all 20 |
 | Required metadata fields | 7/7 in all 20 |
 | Shared output-envelope fields | 7/7 in all 20 |
-| Acceptance-case definitions | 230 |
+| Acceptance-case definitions | 231 |
 | Skills currently marked `review` | 20 |
 
 ### Acceptance-case distribution
@@ -41,7 +41,7 @@ This was a repository/document review. It did not execute an AI host agent, run 
 | Kokoro TTS production | 12 |
 | Sound design and audio post | 10 |
 | Subtitles and localization | 10 |
-| Film production orchestrator | 24 |
+| Film production orchestrator | 25 |
 | FFmpeg video engineering | 10 |
 | Python media automation | 10 |
 | Render cache and resource optimization | 10 |
@@ -55,7 +55,7 @@ This was a repository/document review. It did not execute an AI host agent, run 
 | Film editing | 10 |
 | Production design and visual bible | 10 |
 | Visual continuity and artifact inspection | 12 |
-| **Total** | **230** |
+| **Total** | **231** |
 
 ## 3. Findings
 
@@ -69,7 +69,7 @@ All 20 entry points contain the required purpose/boundaries, activation conditio
 ### F-02 — Acceptance suites are useful but not normalized to one case schema
 
 **Severity:** Medium  
-The 230 cases describe meaningful normal, edge, failure, approval, rights, continuity, text-integrity, and tool-unavailable situations. However, the files use more than one presentation convention (for example, `Input / Expected / Fail if`, `Scenario / Pass / Fail`, and the orchestrator's explicit `PASS / FAIL / BLOCKED / NOT RUN` vocabulary).
+The 231 cases describe meaningful normal, edge, failure, approval, rights, continuity, text-integrity, and tool-unavailable situations. However, the files use more than one presentation convention (for example, `Input / Expected / Fail if`, `Scenario / Pass / Fail`, and the orchestrator's explicit `PASS / FAIL / BLOCKED / NOT RUN` vocabulary).
 
 This is readable to a human but makes a future automated evaluator harder to build consistently. Some tests are qualitative and require a reviewer; those should remain human-evaluated rather than being forced into brittle keyword assertions.
 
@@ -93,7 +93,7 @@ The repository contains test definitions, but no host-agent evaluation runner th
 ### F-04 — The orchestrator entry point is disproportionately large
 
 **Severity:** Medium  
-The orchestrator entry point is approximately 35.5k characters, substantially larger than the other skills (roughly 9k–25k characters in the reviewed set). It contains important authority, approval, recovery, routing, and lifecycle rules, but loading the full file for every orchestration task may consume unnecessary context.
+The orchestrator entry point was approximately 35.5k characters before optimization. It contained important authority, approval, recovery, routing, and lifecycle rules, but loading every detail for every task could consume unnecessary context.
 
 **Required improvement:**
 - Keep the entry point focused on activation, authority hierarchy, state lookup, stage gates, routing, and recovery decisions.
