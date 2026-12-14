@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "total_cases": 230,
+  "total_cases": 231,
   "skills": [
     {
       "name": "ai-media-production",
@@ -118,7 +118,7 @@
       "name": "film-production-orchestrator",
       "skill_file": "skills/core/film-production-orchestrator/SKILL.md",
       "test_file": "skills/core/film-production-orchestrator/tests/acceptance-cases.md",
-      "case_count": 24,
+      "case_count": 25,
       "case_ids": [
         "ORCH-001",
         "ORCH-002",
@@ -143,7 +143,8 @@
         "ORCH-021",
         "ORCH-022",
         "ORCH-023",
-        "ORCH-024"
+        "ORCH-024",
+        "ORCH-025"
       ]
     },
     {
