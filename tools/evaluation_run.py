@@ -74,6 +74,8 @@ def record_result(run_path: Path, scenario_id: str, status: str, observed: str,
                   evidence: list[str], reviewer: str, notes: str | None) -> dict[str, Any]:
     if status not in VALID_RESULTS:
         raise ValueError(f"unsupported result status: {status}")
+    if not observed.strip():
+        raise ValueError("observed behavior or the exact blocker must be recorded")
     if status in {"PASS", "FAIL"} and (not evidence or not reviewer.strip()):
         raise ValueError("PASS/FAIL requires at least one evidence item and a reviewer")
     if status == "BLOCKED" and not observed.strip():
@@ -107,8 +109,10 @@ def finalize_run(run_path: Path) -> dict[str, Any]:
         if status not in VALID_RESULTS:
             raise ValueError(f"invalid status in {item.get('scenario_id')}: {status}")
         counts[status] += 1
-        if status in {"PASS", "FAIL"} and (not item.get("evidence") or not item.get("reviewer")):
-            raise ValueError(f"{item['scenario_id']} lacks reviewer/evidence for {status}")
+        if status in {"PASS", "FAIL"} and (not item.get("evidence") or not item.get("reviewer") or not (item.get("observed") or "").strip()):
+            raise ValueError(f"{item['scenario_id']} lacks reviewer/evidence/observation for {status}")
+        if status == "BLOCKED" and not (item.get("observed") or "").strip():
+            raise ValueError(f"{item['scenario_id']} lacks the blocker reason")
     if counts["FAIL"]:
         result = "FAIL"
     elif counts["BLOCKED"]:
@@ -122,10 +126,9 @@ def finalize_run(run_path: Path) -> dict[str, Any]:
     run["overall_result"] = result
     if result == "PASS":
         run["release_recommendation"] = "BLOCKED" if run.get("critical_findings") else "PASS"
-        run["completed_at"] = now_iso()
     else:
         run["release_recommendation"] = result
-        run["completed_at"] = None
+    run["completed_at"] = now_iso() if counts["NOT RUN"] == 0 else None
     save_json(run_path, run)
     return run
 
