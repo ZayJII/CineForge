@@ -223,6 +223,11 @@ CineForge/
 ├── tools/
 │   ├── evaluation_run.py
 │   ├── generate_evaluation_media.py
+│   ├── test_evaluation_run.py
+│   ├── test_generate_evaluation_media.py
+│   ├── test_validate_evaluation_fixtures.py
+│   ├── validate_evaluation_fixtures.py
+│   ├── evaluation_run.py
 │   ├── validate_skill_library.py
 │   ├── validate_acceptance_cases.py
 │   └── validate_evaluation_fixtures.py
