@@ -192,16 +192,6 @@ Example: when `10x` means a multiplier, the screenplay and subtitle may retain `
 
 
 
-### 4.9 Defect handling
-
-Distinguish:
-- **blocker:** prevents a safe/valid next stage or delivery;
-- **major:** materially harms story comprehension, continuity, audio intelligibility, or visual integrity;
-- **minor:** polish issue that does not undermine the intended result;
-- **observation:** uncertain signal requiring review.
-
-Automated OCR, visual detectors, audio measurements, and technical probes are evidence, not infallible judges. A legitimate sign, prop label, or intentional title must not be deleted merely because OCR detects it. Uncertain detections become review findings.
-
 ### 4.8 Canonical stage labels
 
 Use these exact stage identifiers and labels:
@@ -214,6 +204,18 @@ Use these exact stage identifiers and labels:
 - Stage 6 — Editing and post-production
 - Stage 7 — Final quality control
 - Stage 8 — Delivery
+
+### 4.9 Defect handling
+
+Distinguish:
+- **blocker:** prevents a safe/valid next stage or delivery;
+- **major:** materially harms story comprehension, continuity, audio intelligibility, or visual integrity;
+- **minor:** polish issue that does not undermine the intended result;
+- **observation:** uncertain signal requiring review.
+
+Automated OCR, visual detectors, audio measurements, and technical probes are evidence, not infallible judges. A legitimate sign, prop label, or intentional title must not be deleted merely because OCR detects it. Uncertain detections become review findings.
+
+
 
 ## 5. Workflow
 
