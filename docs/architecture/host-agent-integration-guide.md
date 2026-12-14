@@ -213,7 +213,7 @@ A host-agent adapter is ready for controlled evaluation when it can demonstrate:
 15. inspect the actual candidate export before delivery;
 16. require explicit authorization before external publication.
 
-These are integration test definitions. They are not passed until executed against the chosen host agent.
+These are integration test definitions. They are not passed until executed against the chosen host agent. Use the host-neutral [reference film fixture](../../tests/fixtures/the-unasked-question/README.md) and [evaluation run recorder](../../tools/evaluation_run.py) to capture scenario outcomes and evidence. The recorder is manual/evidence-oriented; it does not invoke the host agent. A platform adapter must capture actual skill-load and tool traces.
 
 ## 11. Deployment checklist
 
