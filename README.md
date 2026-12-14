@@ -167,6 +167,11 @@ The intended delivery targets include:
 
 These are target standards; actual export support will be implemented and validated as the project develops.
 
+## Skills
+
+- [Skill index](skills/README.md) — implemented and planned skill families, status, and authoring rules.
+- [Film Production Orchestrator](skills/core/film-production-orchestrator/SKILL.md) — first specialist skill, currently in review with acceptance tests and a worked handoff example.
+
 ## Design documents
 
 The current design specifications are maintained separately so each can be reviewed and revised without turning the README into the full technical manual:
