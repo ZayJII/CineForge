@@ -78,9 +78,10 @@ These tools are static validators. They do not run the AI agent, judge story or 
 The GitHub Actions workflow is configured to:
 1. run the Python unit-test suite;
 2. validate the skill library;
-3. validate the acceptance-case schema and generated index.
+3. validate the acceptance-case schema and generated index;
+4. validate the reference-film fixture and its scenario/run-record contracts.
 
-The latest observed workflow run (#55, before the evaluation-fixture CI additions) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
+The latest observed workflow run #76 (after the fixture validator and run recorder were added) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
 
 ## 6. Remaining release blockers
 
