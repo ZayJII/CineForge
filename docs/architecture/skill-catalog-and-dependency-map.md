@@ -211,7 +211,7 @@ Before approving an individual skill:
 The repository now contains all 20 skill entry points listed in this catalog. Each has a `SKILL.md`, a dedicated acceptance-test file, and a static design audit report.
 
 - **Skill specifications:** 20 / 20 present.
-- **Acceptance-test definitions:** 230 total across the current skill suites.
+- **Acceptance-test definitions:** 231 total across the current skill suites.
 - **Static design audits:** 20 / 20 present.
 - **Runtime execution:** pending.
 - **Target VM performance benchmarks:** pending.
