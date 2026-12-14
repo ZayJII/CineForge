@@ -101,9 +101,13 @@ def validate_fixture(root: Path) -> list[str]:
             errors.append(f"{shot.get('shot_id')} references unknown scene")
         if shot.get("location_id") not in location_ids:
             errors.append(f"{shot.get('shot_id')} references unknown location")
+        if shot.get("location_id") not in shot.get("depends_on", []):
+            errors.append(f"{shot.get('shot_id')} is missing its location dependency")
         for character_id in shot.get("character_ids", []):
             if character_id not in character_ids:
                 errors.append(f"{shot.get('shot_id')} references unknown character {character_id}")
+            elif character_id not in shot.get("depends_on", []):
+                errors.append(f"{shot.get('shot_id')} is missing character dependency {character_id}")
         for asset_id in shot.get("asset_ids", []):
             if asset_id not in asset_ids:
                 errors.append(f"{shot.get('shot_id')} references unknown asset {asset_id}")
