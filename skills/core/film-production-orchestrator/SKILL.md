@@ -179,16 +179,6 @@ An asset being visible, downloadable, or labelled free does not prove commercial
 
 The rights specialist owns the review. The orchestrator enforces the result and ensures attribution requirements reach delivery. Do not provide legal guarantees; preserve source evidence and flag ambiguity.
 
-### 4.7 Defect handling
-
-Distinguish:
-- **blocker:** prevents a safe/valid next stage or delivery;
-- **major:** materially harms story comprehension, continuity, audio intelligibility, or visual integrity;
-- **minor:** polish issue that does not undermine the intended result;
-- **observation:** uncertain signal requiring review.
-
-Automated OCR, visual detectors, audio measurements, and technical probes are evidence, not infallible judges. A legitimate sign, prop label, or intentional title must not be deleted merely because OCR detects it. Uncertain detections become review findings.
-
 ### 4.7 Dialogue text integrity
 
 For dialogue prepared for Kokoro, preserve three linked but separate text representations:
@@ -197,6 +187,16 @@ For dialogue prepared for Kokoro, preserve three linked but separate text repres
 - `tts_text`: context-normalized pronunciation-friendly text supplied to Kokoro.
 
 Example: when `10x` means a multiplier, the screenplay and subtitle may retain `10x`, while `tts_text` uses "ten times". Do not silently mutate the screenplay or subtitle to fix TTS pronunciation. The Kokoro specialist owns normalization, pronunciation lexicon, runtime compatibility, and speech QA. The orchestrator checks that all representations refer to the same dialogue cue and approved screenplay version.
+
+### 4.9 Defect handling
+
+Distinguish:
+- **blocker:** prevents a safe/valid next stage or delivery;
+- **major:** materially harms story comprehension, continuity, audio intelligibility, or visual integrity;
+- **minor:** polish issue that does not undermine the intended result;
+- **observation:** uncertain signal requiring review.
+
+Automated OCR, visual detectors, audio measurements, and technical probes are evidence, not infallible judges. A legitimate sign, prop label, or intentional title must not be deleted merely because OCR detects it. Uncertain detections become review findings.
 
 ### 4.8 Canonical stage labels
 
