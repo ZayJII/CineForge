@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "cues": [
+    {"cue_id":"aud_ambience_archive","type":"ambience","description":"Quiet HVAC hum and distant building resonance.","rights_status":"verified","source":"original fixture design"},
+    {"cue_id":"aud_cue_click","type":"foley","description":"Short cassette transport click synchronized to booth light extinguishing.","rights_status":"verified","source":"original fixture design","sync_target":{"shot_id":"sht_007","event":"booth light off","target_offset_seconds":0.0}},
+    {"cue_id":"aud_music_drone","type":"music","description":"Optional restrained original low-frequency tonal bed; silence is an accepted alternative.","rights_status":"verified","source":"original fixture design"}
+  ]
+}
