@@ -55,6 +55,30 @@ See the [skill index](skills/README.md) for every module, ownership boundary, st
 
 **Current maturity:** all 20 skill entry points, acceptance-test definitions, and static design audits are present. Skills remain in `review` until their runtime tests pass on the intended host agent and CPU-only environment. Optional AI media generation is not a required dependency.
 
+## Evaluation and validation
+
+CineForge includes an original host-neutral benchmark project, [The Unasked Question](tests/fixtures/the-unasked-question/README.md). It exercises project-state resume, scoped approvals, dialogue/TTS text separation, pronunciation normalization, intentional versus suspicious visual text, rights blocking, targeted invalidation, interrupted-render recovery, audio/visual synchronization, and delivery gates.
+
+Generate tiny original test media and validate the fixture:
+
+```bash
+python tools/generate_evaluation_media.py --output-dir /tmp/cineforge-eval-media
+python tools/validate_evaluation_fixtures.py
+python -m unittest discover -s tools -p "test_*.py" -v
+python tools/validate_skill_library.py
+python tools/validate_acceptance_cases.py
+```
+
+Create and record a manual/host-agent evaluation run:
+
+```bash
+python tools/evaluation_run.py init --output evaluation-run.json --run-id run-001 --revision <commit-sha> --host-name <host> --host-version <version>
+python tools/evaluation_run.py record --run evaluation-run.json --scenario EV-001 --status PASS --observed "Observed behavior" --evidence evidence/EV-001.txt --reviewer "Reviewer"
+python tools/evaluation_run.py finalize --run evaluation-run.json
+```
+
+The recorder is host-neutral and evidence-based; it does not invoke an AI agent or render a film. Every new run starts with all scenarios `NOT RUN`. A passing evaluation suite does not imply that the film is releasable: critical rights or approval findings can keep the release recommendation blocked. See the [evaluation matrix](docs/standards/evaluation-project-and-test-matrix.md) and [run report template](docs/standards/evaluation-run-report-template.md).
+
 ## Technical direction
 
 The initial engineering direction prioritizes a modest CPU-only environment:
