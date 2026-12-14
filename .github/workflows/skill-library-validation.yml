@@ -9,6 +9,9 @@ on:
       - "tools/test_validate_skill_library.py"
       - "tools/validate_acceptance_cases.py"
       - "tools/test_validate_acceptance_cases.py"
+      - "tools/validate_evaluation_fixtures.py"
+      - "tools/test_validate_evaluation_fixtures.py"
+      - "tools/generate_evaluation_media.py"
       - "tests/**"
       - "docs/standards/acceptance-case-standard.md"
       - ".github/workflows/skill-library-validation.yml"
@@ -49,3 +52,6 @@ jobs:
 
       - name: Run acceptance-case schema and index validator
         run: python tools/validate_acceptance_cases.py
+
+      - name: Run reference-film fixture validator
+        run: python tools/validate_evaluation_fixtures.py
