@@ -24,6 +24,12 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [sound-design-and-audio-post](audio/sound-design-and-audio-post/SKILL.md) | review | Plans ambience, foley, effects, music, synchronization, and mixing |
 | [subtitles-and-localization](audio/subtitles-and-localization/SKILL.md) | review | Produces readable, synchronized subtitles and localized text |
 
+## Asset intelligence
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [asset-research-and-selection](assets/asset-research-and-selection/SKILL.md) | review | Finds and compares footage, images, music, and sound assets |
+
 ## Visual craft
 
 | Skill | Status | Responsibility |
@@ -66,6 +72,7 @@ Before adding a skill:
 - [Kokoro TTS Production design audit](../docs/audits/kokoro-tts-production-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Sound Design and Audio Post design audit](../docs/audits/sound-design-and-audio-post-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Subtitles and Localization design audit](../docs/audits/subtitles-and-localization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Asset Research and Selection design audit](../docs/audits/asset-research-and-selection-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
