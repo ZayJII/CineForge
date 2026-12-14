@@ -125,7 +125,7 @@ def build_index(root: Path) -> tuple[dict[str, Any], list[str]]:
             "skill_file": relative_skill,
             "test_file": relative_test,
             "case_count": len(cases),
-            "cases": cases,
+            "case_ids": [case["id"] for case in cases],
         })
 
     if not skill_entries:
