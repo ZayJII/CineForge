@@ -167,6 +167,17 @@ The intended delivery targets include:
 
 These are target standards; actual export support will be implemented and validated as the project develops.
 
+## Design documents
+
+The current design specifications are maintained separately so each can be reviewed and revised without turning the README into the full technical manual:
+
+- [Production architecture](docs/architecture/production-architecture.md) — system layers, production lifecycle, approvals, rendering strategy, and quality gates.
+- [Project state and artifact contracts](docs/architecture/project-state-and-artifact-contracts.md) — project records, stable IDs, asset provenance, render cache identity, dependencies, and QC records.
+- [Orchestrator stage transitions](docs/architecture/orchestrator-stage-transitions.md) — stage gates, specialist handoffs, approval behavior, pause/recovery, and acceptance tests.
+- [Skill specification standard](docs/standards/skill-specification-standard.md) — required skill structure, inputs/outputs, boundaries, versioning, and evaluation rubric.
+
+These documents are proposed specifications. They describe the intended system and do not imply that the corresponding runtime or skills have already been implemented.
+
 ## Development roadmap
 
 1. **Foundation** — project documentation, conventions, license, and skill specification format.
