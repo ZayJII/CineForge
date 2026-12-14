@@ -37,6 +37,10 @@ class EvaluationRunTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             record_result(self.run_path, "EV-999", "PASS", "Observed.", ["log.txt"], "reviewer", None)
 
+    def test_empty_observation_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            record_result(self.run_path, "EV-001", "PASS", " ", ["log.txt"], "reviewer", None)
+
     def test_all_pass_still_keeps_release_blocked_by_critical_findings(self) -> None:
         run = self.load()
         for item in run["scenario_results"]:
