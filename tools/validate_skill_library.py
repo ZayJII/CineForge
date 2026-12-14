@@ -92,8 +92,12 @@ def inspect_skill(skill_file: Path, skills_root: Path) -> list[str]:
     test_file = skill_file.parent / "tests" / "acceptance-cases.md"
     if not test_file.is_file():
         errors.append("missing tests/acceptance-cases.md")
-    elif not test_file.read_text(encoding="utf-8").strip():
-        errors.append("acceptance-cases.md is empty")
+    else:
+        test_text = test_file.read_text(encoding="utf-8")
+        if not test_text.strip():
+            errors.append("acceptance-cases.md is empty")
+        elif not re.search(r"^#{2,3}\\s+[A-Z]{2,}-\\d+\\b", test_text, re.M):
+            errors.append("no identifiable acceptance case headings found")
 
     if errors:
         return [f"FAIL {rel}: {item}" for item in errors]
