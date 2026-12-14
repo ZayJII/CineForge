@@ -60,7 +60,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 ## Current implementation maturity
 
 All 20 skills in the catalog now have:
-- a `SKILL.md` entry point with the required 13-section specification;
+- a `SKILL.md` entry point with the required 12-section specification;
 - a dedicated acceptance-test file;
 - a static design audit report.
 
@@ -78,6 +78,8 @@ Before adding a skill:
 5. Run the skill's direct tests and affected integration tests before promoting it to `approved`.
 
 ## Audit records
+
+- [Repository Readiness Audit](../docs/audits/repository-readiness-audit.md) — final static review of all 20 skill specifications and 230 acceptance-case definitions; runtime release blockers remain documented.
 
 - [Skill Library Integration Audit](../docs/audits/skill-library-integration-audit.md) — cross-skill inventory, interface, and dependency checks; runtime tests remain pending.
 - [Host Agent Integration Guide Audit](../docs/audits/host-agent-integration-guide-audit.md) — static integration contract checks; adapter tests remain pending.
@@ -101,6 +103,10 @@ Before adding a skill:
 - [AI Slop Prevention and Humanization design audit](../docs/audits/ai-slop-prevention-and-humanization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Production Quality Control design audit](../docs/audits/production-quality-control-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Delivery and Publishing design audit](../docs/audits/delivery-and-publishing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+
+## Static validation
+
+Run `python tools/validate_skill_library.py` from the repository root to check metadata, required sections, output-envelope fields, and acceptance-case files. This is a static structure check, not an execution of the tests.
 
 ## Implementation status
 
