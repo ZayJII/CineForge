@@ -78,6 +78,10 @@ python -m unittest discover -s tools -p "test_*.py" -v
 python tools/validate_skill_library.py
 ```
 
+## 5A. Skill depth and acceptance review
+
+A follow-up static review is recorded in [Skill Depth and Acceptance Audit](skill-depth-and-acceptance-audit.md). It reviewed all 20 skill entry points and 230 acceptance definitions. The required specification structure and shared output envelope are present throughout. The review identified follow-up work to normalize acceptance-case fields/result vocabulary, add a host-neutral case-index validator and evaluation record flow, and reduce the orchestrator's always-loaded context by moving detailed material into on-demand references. These are design improvements; no acceptance case was executed or passed by this review.
+
 ## 6. Remaining release blockers
 
 CineForge is not yet a runtime-ready production system. The following work still requires a selected host agent and target environment:
