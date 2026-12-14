@@ -70,16 +70,16 @@ The orchestrator uses the logical input envelope below. Do not require irrelevan
 
 | Input | Requirement | Use |
 |---|---|---|
-| project_id | Required for an existing project; create one for a new persistent project | Stable project identity |
-| task_id | Required for a tracked task; create one if the runtime supports it | Trace the current operation |
-| stage | Required when resuming; infer only from canonical project records | Current lifecycle position |
-| user_intent | Required | What the user wants now |
+| `project_id` | Required for an existing project; create one for a new persistent project | Stable project identity |
+| `task_id` | Required for a tracked task; create one if the runtime supports it | Trace the current operation |
+| `stage` | Required when resuming; infer only from canonical project records | Current lifecycle position |
+| `user_intent` | Required | What the user wants now |
 | creative_constraints | Required when relevant; otherwise optional | Genre, tone, language, audience, duration, format, budget/resource limits |
-| approved_decisions | Required when decisions exist; load from canonical records | Prevent unauthorized changes |
-| relevant_artifact_ids | Required for dependent work; otherwise optional | Identify current sources and outputs |
-| available_tools | Required before promising execution | Actual capabilities available in this session/environment |
-| resource_constraints | Required for render/processing plans; otherwise optional | CPU, RAM, GPU, disk, runtime, network |
-| previous_findings | Optional but required when continuing known QC/recovery work | Avoid losing unresolved defects |
+| `approved_decisions` | Required when decisions exist; load from canonical records | Prevent unauthorized changes |
+| `relevant_artifact_ids` | Required for dependent work; otherwise optional | Identify current sources and outputs |
+| `available_tools` | Required before promising execution | Actual capabilities available in this session/environment |
+| `resource_constraints` | Required for render/processing plans; otherwise optional | CPU, RAM, GPU, disk, runtime, network |
+| `previous_findings` | Optional but required when continuing known QC/recovery work | Avoid losing unresolved defects |
 
 ### Canonical state lookup
 
@@ -104,15 +104,15 @@ Use the nine canonical stages. The stage numbers are stable identifiers and shou
 
 | Stage | Name | Primary purpose | Typical specialist skills |
 |---|---|---|---|
-| 0 | Brief | Understand request, audience, format, language, duration, constraints | Orchestrator |
-| 1 | Development | Build premise, conflict, characters, story arc, ending | cinematic-storytelling |
-| 2 | Screenplay | Create and revise screenplay, dialogue, scene breakdown | screenplay-writing |
-| 3 | Pre-production | Approve visual bible, character/location references, storyboard, shot and audio plans | directing-and-storyboarding, production-design-and-visual-bible, cinematography |
-| 4 | Asset acquisition and creation | Research footage, prepare generated media if available, verify rights, prepare speech/audio assets | asset-research-and-selection, ai-media-production (optional), asset-rights-and-attribution, kokoro-tts-production |
-| 5 | Shot production | Create, inspect, revise, and render individual shots | visual-continuity-and-artifact-inspection, python-media-automation, ffmpeg-video-engineering, render-cache-and-resource-optimization |
-| 6 | Editing and post-production | Assemble edit, sound, subtitles, color/finishing, review cut | film-editing, sound-design-and-audio-post, subtitles-and-localization, ffmpeg-video-engineering |
-| 7 | Final quality control | Check actual candidate export against creative, legal, visual, audio, subtitle, and technical criteria | production-quality-control plus relevant specialists |
-| 8 | Delivery | Package approved masters, variants, subtitles, credits, and manifest | delivery-and-publishing |
+| Stage 0 | Brief | Understand request, audience, format, language, duration, constraints | Orchestrator |
+| Stage 1 | Development | Build premise, conflict, characters, story arc, ending | cinematic-storytelling |
+| Stage 2 | Screenplay | Create and revise screenplay, dialogue, scene breakdown | screenplay-writing |
+| Stage 3 | Pre-production | Approve visual bible, character/location references, storyboard, shot and audio plans | directing-and-storyboarding, production-design-and-visual-bible, cinematography |
+| Stage 4 | Asset acquisition and creation | Research footage, prepare generated media if available, verify rights, prepare speech/audio assets | asset-research-and-selection, ai-media-production (optional), asset-rights-and-attribution, kokoro-tts-production |
+| Stage 5 | Shot production | Create, inspect, revise, and render individual shots | visual-continuity-and-artifact-inspection, python-media-automation, ffmpeg-video-engineering, render-cache-and-resource-optimization |
+| Stage 6 | Editing and post-production | Assemble edit, sound, subtitles, color/finishing, review cut | film-editing, sound-design-and-audio-post, subtitles-and-localization, ffmpeg-video-engineering |
+| Stage 7 | Final quality control | Check actual candidate export against creative, legal, visual, audio, subtitle, and technical criteria | production-quality-control plus relevant specialists |
+| Stage 8 | Delivery | Package approved masters, variants, subtitles, credits, and manifest | delivery-and-publishing |
 
 This is the default lifecycle, not a demand to invoke every skill on every project. A skill may be skipped only when its work is genuinely not applicable; record the reason. Optional generation is never a mandatory dependency.
 
@@ -385,7 +385,7 @@ approved_decisions:
   - decision_id: dec_example
     scope: "visual_bible.v2"
     summary: "..."
-relevant_artifacts:
+relevant_artifact_ids:
   - artifact_id: sht_example
     version: 2
     path: "production/shots.json"
