@@ -9,7 +9,7 @@
 
 This review covers all 20 skill entry points, their 20 acceptance suites, the canonical acceptance-case standard, the generated case index, static validator source, validator unit-test definitions, and CI workflow configuration.
 
-The acceptance-case migration was performed through repository updates. The Python validators and unit tests were authored but could not be executed in the current environment because a repository clone could not be fetched. The configured GitHub Actions workflow must run successfully before automated validation can be claimed.
+The acceptance-case migration and reference-film fixture pack were committed through repository updates. The Python validators, fixture generator, evidence recorder, and unit tests are authored, but could not be executed in the current environment because a repository clone could not be fetched. The configured GitHub Actions workflow must run successfully before automated validation can be claimed.
 
 ## 2. Repository inventory
 
@@ -24,7 +24,7 @@ The acceptance-case migration was performed through repository updates. The Pyth
 | Acceptance-case definitions migrated | 231 |
 | Canonical fields per case | 6 |
 | Case result values | PASS / FAIL / BLOCKED / NOT RUN |
-| Generated case-index entries | 231 |
+| Generated case-index entries | 231 |\n| Reference-film project fixture | 1 |\n| Reference-film evaluation scenarios | 10 (all NOT RUN) |\n| Evaluation media generator | 1 |\n| Evaluation fixture validator | 1 |\n| Evidence-backed run recorder | 1 |
 | Skills still in review | 20 |
 
 The 231 entries are test definitions. They are not 231 passing runtime tests.
@@ -46,7 +46,7 @@ All 20 Markdown suites use this format. The 230 original cases were migrated wit
 Two standard-library-only validators are available:
 
 - [Skill library validator](../../tools/validate_skill_library.py) — metadata, directory/name, semantic version, required sections, output-envelope fields, and acceptance-file presence.
-- [Acceptance-case validator](../../tools/validate_acceptance_cases.py) — canonical fields, evaluator/result vocabulary, global ID uniqueness, skill paths, and index consistency.
+- [Acceptance-case validator](../../tools/validate_acceptance_cases.py) — canonical fields, evaluator/result vocabulary, global ID uniqueness, skill paths, and index consistency.\n- [Evaluation fixture validator](../../tools/validate_evaluation_fixtures.py) — project fixture schema, cross-references, rights invariants, dialogue representations, and scenario/run-record integrity.\n- [Evaluation run recorder](../../tools/evaluation_run.py) — host-neutral evidence recording, status aggregation, and release-gate separation.\n- [Evaluation media generator](../../tools/generate_evaluation_media.py) — creates small original PGM/WAV/corrupt-media test inputs with SHA-256 manifest.
 
 Commands from the repository root:
 
@@ -71,14 +71,14 @@ The GitHub Actions workflow is configured to:
 2. validate the skill library;
 3. validate the acceptance-case schema and generated index.
 
-The latest observed workflow run (#55, triggered by the 2026-12-15 documentation update) also terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
+The latest observed workflow run (#55, before the evaluation-fixture CI additions) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
 
 ## 6. Remaining release blockers
 
-1. Run the unit tests and both static validators in a working environment or successful CI runner.
+1. Run the unit tests and all three static validators in a working environment or successful CI runner.
 2. Verify task-scoped loading of the four orchestrator reference modules in the selected host agent; the static context split is complete.
 3. Select a host agent and implement a real adapter for selective skill loading.
-4. Execute the 231 acceptance cases and record evidence using the evaluation run report template.
+4. Execute the 231 skill acceptance cases and ten reference-film scenarios; record evidence using the evaluation run recorder and report template.
 5. Test cross-skill artifact handoffs, revision invalidation, project JSON persistence, recovery, and resume.
 6. Run the reference film through the full production lifecycle.
 7. Benchmark FFmpeg, Kokoro, OCR, disk, CPU, RAM, and render time on the actual 2-vCPU/6-GB target environment.
