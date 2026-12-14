@@ -104,9 +104,11 @@ Before adding a skill:
 - [Production Quality Control design audit](../docs/audits/production-quality-control-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Delivery and Publishing design audit](../docs/audits/delivery-and-publishing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
-## Static validation
+## Static validation and evaluation records
 
-Run `python tools/validate_skill_library.py` from the repository root to check metadata, required sections, output-envelope fields, and acceptance-case files. This is a static structure check, not an execution of the tests.
+Run `python -m unittest discover -s tools -p "test_*.py" -v` to test the validator, then `python tools/validate_skill_library.py` to check metadata, required sections, output-envelope fields, and acceptance-case files. GitHub Actions is configured to run both checks on relevant changes. These are static checks, not execution of the 230 skill acceptance cases.
+
+Use the [Evaluation Run Report Template](../docs/standards/evaluation-run-report-template.md) to record actual skill, integration, and end-to-end test evidence. A test definition or static check must never be reported as a runtime pass.
 
 ## Implementation status
 
