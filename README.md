@@ -157,6 +157,7 @@ These are target standards; actual export support will be implemented and valida
 - [Skill index](skills/README.md) — all 20 skill modules, status, tests, and audit records.
 - [Evaluation project and test matrix](docs/standards/evaluation-project-and-test-matrix.md) — reference film, integration cases, and resource measurements.
 - [Skill library integration audit](docs/audits/skill-library-integration-audit.md) — inventory and cross-skill contract audit; runtime validation remains pending.
+- [Repository readiness audit](docs/audits/repository-readiness-audit.md) — final static review of the 20 skill specifications and 230 acceptance-case definitions.
 
 ## Design documents
 
