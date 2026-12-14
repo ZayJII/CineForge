@@ -189,6 +189,28 @@ Distinguish:
 
 Automated OCR, visual detectors, audio measurements, and technical probes are evidence, not infallible judges. A legitimate sign, prop label, or intentional title must not be deleted merely because OCR detects it. Uncertain detections become review findings.
 
+### 4.7 Dialogue text integrity
+
+For dialogue prepared for Kokoro, preserve three linked but separate text representations:
+- `script_text`: original authored screenplay wording;
+- `subtitle_text`: viewer-facing written form;
+- `tts_text`: context-normalized pronunciation-friendly text supplied to Kokoro.
+
+Example: when `10x` means a multiplier, the screenplay and subtitle may retain `10x`, while `tts_text` uses "ten times". Do not silently mutate the screenplay or subtitle to fix TTS pronunciation. The Kokoro specialist owns normalization, pronunciation lexicon, runtime compatibility, and speech QA. The orchestrator checks that all representations refer to the same dialogue cue and approved screenplay version.
+
+### 4.8 Canonical stage labels
+
+Use these exact stage identifiers and labels:
+- Stage 0 — Brief
+- Stage 1 — Development
+- Stage 2 — Screenplay
+- Stage 3 — Pre-production
+- Stage 4 — Asset acquisition and creation
+- Stage 5 — Shot production
+- Stage 6 — Editing and post-production
+- Stage 7 — Final quality control
+- Stage 8 — Delivery
+
 ## 5. Workflow
 
 Follow this sequence for every orchestration task. Stop as soon as a blocker or approval requirement prevents safe continuation.
