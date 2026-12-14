@@ -98,7 +98,7 @@ Use ffprobe (through an actual available binary/tool) to inspect media metadata.
 
 ### 4.9 Security and privacy
 
-Never store API keys, passwords, cookies, private account data, or tokens in project JSON, logs, command lines, or committed files. Avoid logging sensitive local paths or private user data unnecessarily. Treat downloaded filenames and metadata as untrusted input.
+Never store secrets such as API keys, passwords, cookies, private account data, or tokens in project JSON, logs, command lines, or committed files. Avoid logging sensitive local paths or private user data unnecessarily. Treat downloaded filenames and metadata as untrusted input.
 
 ## 5. Workflow
 
