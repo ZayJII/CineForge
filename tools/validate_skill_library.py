@@ -53,7 +53,7 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
         if not re.search(rf"^{re.escape(field)}:", block, re.M):
             errors.append(f"missing metadata field: {field}")
         elif field not in {"triggers", "excludes"} and not re.search(
-            rf"^{re.escape(field)}:\\s*\\S", block, re.M
+            rf"^{re.escape(field)}:\s*\S", block, re.M
         ):
             errors.append(f"metadata field is empty: {field}")
     return metadata, errors
