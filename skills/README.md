@@ -16,6 +16,12 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [screenplay-writing](story/screenplay-writing/SKILL.md) | review | Converts approved story direction into a filmable, versioned screenplay and scene breakdown |
 | [directing-and-storyboarding](story/directing-and-storyboarding/SKILL.md) | review | Plans scene intent, blocking, performance beats, storyboards, and coverage |
 
+## Visual craft
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [cinematography](visual/cinematography/SKILL.md) | review | Defines framing, camera movement, lighting intent, and shot visual treatment |
+
 ## Planned skill families
 
 The following skills are defined in the [skill catalog and dependency map](../docs/architecture/skill-catalog-and-dependency-map.md). They are planned and are not implemented merely by being listed here.
@@ -42,6 +48,7 @@ Before adding a skill:
 - [Cinematic Storytelling design audit](../docs/audits/cinematic-storytelling-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Screenplay Writing design audit](../docs/audits/screenplay-writing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Directing and Storyboarding design audit](../docs/audits/directing-and-storyboarding-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Cinematography design audit](../docs/audits/cinematography-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
