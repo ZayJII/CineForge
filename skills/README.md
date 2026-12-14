@@ -28,6 +28,10 @@ Before adding a skill:
 4. Do not claim a tool or capability exists unless it is available and verified.
 5. Run the skill's direct tests and affected integration tests before promoting it to `approved`.
 
+## Audit records
+
+- [Film Production Orchestrator design audit](../docs/audits/film-production-orchestrator-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+
 ## Implementation status
 
 Only entries explicitly linked to a real skill file are implemented as repository content. A `review` skill is drafted but not yet approved by passing runtime tests. Planned skills remain planned until their own files, tests, and audits exist.
