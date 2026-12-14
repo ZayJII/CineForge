@@ -7,7 +7,7 @@
 
 ## 1. Scope
 
-This review checked the current repository tree, all skill entry points, all acceptance-case files, shared skill metadata and output fields, the skill index, and the project README.
+This review checked the current repository tree, all skill entry points, all acceptance-case files, shared skill metadata and output fields, the canonical acceptance-case schema, generated case index, and project documentation.
 
 It did not execute the skills inside a host agent, run media tools, or render the evaluation film.
 
@@ -21,7 +21,7 @@ It did not execute the skills inside a host agent, run media tools, or render th
 | Shared required content sections | 12 of 12 in every skill |
 | Required frontmatter fields | 7 of 7 in every skill |
 | Shared output-envelope fields | 7 of 7 in every skill |
-| Acceptance-case definitions | 230 |
+| Acceptance-case definitions | 230 |\n| Canonical case fields present | 6 of 6 in all 230 cases |\n| Globally unique case IDs | 230 |\n| Generated index entries | 230 |
 
 The 230 acceptance cases are specifications for future execution. They are not passing test results.
 
@@ -64,7 +64,7 @@ The validator checks:
 - acceptance-case file presence and identifiable case headings;
 - total acceptance-case definition count.
 
-The validator does not run the acceptance cases or validate model behavior, tool availability, media quality, or licensing decisions. Its result must never be used to promote a skill to `approved`.
+The validators do not run the acceptance cases or validate model behavior, tool availability, media quality, or licensing decisions. Its result must never be used to promote a skill to `approved`.
 
 ## 5. Static automation status
 
