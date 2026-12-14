@@ -5,30 +5,16 @@ on:
     branches: [main]
     paths:
       - "skills/**"
-      - "tools/validate_skill_library.py"
-      - "tools/test_validate_skill_library.py"
-      - "tools/validate_acceptance_cases.py"
-      - "tools/test_validate_acceptance_cases.py"
-      - "tools/validate_evaluation_fixtures.py"
-      - "tools/test_validate_evaluation_fixtures.py"
-      - "tools/generate_evaluation_media.py"
-      - "tools/test_generate_evaluation_media.py"
-      - "tools/evaluation_run.py"
-      - "tools/test_evaluation_run.py"
-      - "docs/standards/evaluation-project-and-test-matrix.md"
-      - "docs/standards/evaluation-run-report-template.md"
+      - "tools/**"
       - "tests/**"
-      - "docs/standards/acceptance-case-standard.md"
+      - "docs/standards/**"
       - ".github/workflows/skill-library-validation.yml"
   pull_request:
     paths:
       - "skills/**"
-      - "tools/validate_skill_library.py"
-      - "tools/test_validate_skill_library.py"
-      - "tools/validate_acceptance_cases.py"
-      - "tools/test_validate_acceptance_cases.py"
+      - "tools/**"
       - "tests/**"
-      - "docs/standards/acceptance-case-standard.md"
+      - "docs/standards/**"
       - ".github/workflows/skill-library-validation.yml"
   workflow_dispatch:
 
@@ -49,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run validator unit tests
+      - name: Run validator and evaluation-tool unit tests
         run: python -m unittest discover -s tools -p "test_*.py" -v
 
       - name: Run static skill-library validator
