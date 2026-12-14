@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0.0",
+  "total_cases": 230,
+  "skills": [
+    {
+      "name": "ai-media-production",
+      "skill_file": "skills/assets/ai-media-production/SKILL.md",
+      "test_file": "skills/assets/ai-media-production/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "AM-001",
+        "AM-002",
+        "AM-003",
+        "AM-004",
+        "AM-005",
+        "AM-006",
+        "AM-007",
+        "AM-008",
+        "AM-009",
+        "AM-010"
+      ]
+    },
+    {
+      "name": "asset-research-and-selection",
+      "skill_file": "skills/assets/asset-research-and-selection/SKILL.md",
+      "test_file": "skills/assets/asset-research-and-selection/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "AR-001",
+        "AR-002",
+        "AR-003",
+        "AR-004",
+        "AR-005",
+        "AR-006",
+        "AR-007",
+        "AR-008",
+        "AR-009",
+        "AR-010"
+      ]
+    },
+    {
+      "name": "asset-rights-and-attribution",
+      "skill_file": "skills/assets/asset-rights-and-attribution/SKILL.md",
+      "test_file": "skills/assets/asset-rights-and-attribution/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "RA-001",
+        "RA-002",
+        "RA-003",
+        "RA-004",
+        "RA-005",
+        "RA-006",
+        "RA-007",
+        "RA-008",
+        "RA-009",
+        "RA-010",
+        "RA-011",
+        "RA-012"
+      ]
+    },
+    {
+      "name": "kokoro-tts-production",
+      "skill_file": "skills/audio/kokoro-tts-production/SKILL.md",
+      "test_file": "skills/audio/kokoro-tts-production/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "KT-001",
+        "KT-002",
+        "KT-003",
+        "KT-004",
+        "KT-005",
+        "KT-006",
+        "KT-007",
+        "KT-008",
+        "KT-009",
+        "KT-010",
+        "KT-011",
+        "KT-012"
+      ]
+    },
+    {
+      "name": "sound-design-and-audio-post",
+      "skill_file": "skills/audio/sound-design-and-audio-post/SKILL.md",
+      "test_file": "skills/audio/sound-design-and-audio-post/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "SD-001",
+        "SD-002",
+        "SD-003",
+        "SD-004",
+        "SD-005",
+        "SD-006",
+        "SD-007",
+        "SD-008",
+        "SD-009",
+        "SD-010"
+      ]
+    },
+    {
+      "name": "subtitles-and-localization",
+      "skill_file": "skills/audio/subtitles-and-localization/SKILL.md",
+      "test_file": "skills/audio/subtitles-and-localization/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "SL-001",
+        "SL-002",
+        "SL-003",
+        "SL-004",
+        "SL-005",
+        "SL-006",
+        "SL-007",
+        "SL-008",
+        "SL-009",
+        "SL-010"
+      ]
+    },
+    {
+      "name": "film-production-orchestrator",
+      "skill_file": "skills/core/film-production-orchestrator/SKILL.md",
+      "test_file": "skills/core/film-production-orchestrator/tests/acceptance-cases.md",
+      "case_count": 24,
+      "case_ids": [
+        "ORCH-001",
+        "ORCH-002",
+        "ORCH-003",
+        "ORCH-004",
+        "ORCH-005",
+        "ORCH-006",
+        "ORCH-007",
+        "ORCH-008",
+        "ORCH-009",
+        "ORCH-010",
+        "ORCH-011",
+        "ORCH-012",
+        "ORCH-013",
+        "ORCH-014",
+        "ORCH-015",
+        "ORCH-016",
+        "ORCH-017",
+        "ORCH-018",
+        "ORCH-019",
+        "ORCH-020",
+        "ORCH-021",
+        "ORCH-022",
+        "ORCH-023",
+        "ORCH-024"
+      ]
+    },
+    {
+      "name": "ffmpeg-video-engineering",
+      "skill_file": "skills/engineering/ffmpeg-video-engineering/SKILL.md",
+      "test_file": "skills/engineering/ffmpeg-video-engineering/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "FF-001",
+        "FF-002",
+        "FF-003",
+        "FF-004",
+        "FF-005",
+        "FF-006",
+        "FF-007",
+        "FF-008",
+        "FF-009",
+        "FF-010"
+      ]
+    },
+    {
+      "name": "python-media-automation",
+      "skill_file": "skills/engineering/python-media-automation/SKILL.md",
+      "test_file": "skills/engineering/python-media-automation/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "PA-001",
+        "PA-002",
+        "PA-003",
+        "PA-004",
+        "PA-005",
+        "PA-006",
+        "PA-007",
+        "PA-008",
+        "PA-009",
+        "PA-010"
+      ]
+    },
+    {
+      "name": "render-cache-and-resource-optimization",
+      "skill_file": "skills/engineering/render-cache-and-resource-optimization/SKILL.md",
+      "test_file": "skills/engineering/render-cache-and-resource-optimization/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "RC-001",
+        "RC-002",
+        "RC-003",
+        "RC-004",
+        "RC-005",
+        "RC-006",
+        "RC-007",
+        "RC-008",
+        "RC-009",
+        "RC-010"
+      ]
+    },
+    {
+      "name": "ai-slop-prevention-and-humanization",
+      "skill_file": "skills/quality/ai-slop-prevention-and-humanization/SKILL.md",
+      "test_file": "skills/quality/ai-slop-prevention-and-humanization/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "AH-001",
+        "AH-002",
+        "AH-003",
+        "AH-004",
+        "AH-005",
+        "AH-006",
+        "AH-007",
+        "AH-008",
+        "AH-009",
+        "AH-010",
+        "AH-011",
+        "AH-012"
+      ]
+    },
+    {
+      "name": "delivery-and-publishing",
+      "skill_file": "skills/quality/delivery-and-publishing/SKILL.md",
+      "test_file": "skills/quality/delivery-and-publishing/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "DP-001",
+        "DP-002",
+        "DP-003",
+        "DP-004",
+        "DP-005",
+        "DP-006",
+        "DP-007",
+        "DP-008",
+        "DP-009",
+        "DP-010",
+        "DP-011",
+        "DP-012"
+      ]
+    },
+    {
+      "name": "production-quality-control",
+      "skill_file": "skills/quality/production-quality-control/SKILL.md",
+      "test_file": "skills/quality/production-quality-control/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "QC-001",
+        "QC-002",
+        "QC-003",
+        "QC-004",
+        "QC-005",
+        "QC-006",
+        "QC-007",
+        "QC-008",
+        "QC-009",
+        "QC-010",
+        "QC-011",
+        "QC-012"
+      ]
+    },
+    {
+      "name": "cinematic-storytelling",
+      "skill_file": "skills/story/cinematic-storytelling/SKILL.md",
+      "test_file": "skills/story/cinematic-storytelling/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "ST-001",
+        "ST-002",
+        "ST-003",
+        "ST-004",
+        "ST-005",
+        "ST-006",
+        "ST-007",
+        "ST-008",
+        "ST-009",
+        "ST-010",
+        "ST-011",
+        "ST-012"
+      ]
+    },
+    {
+      "name": "directing-and-storyboarding",
+      "skill_file": "skills/story/directing-and-storyboarding/SKILL.md",
+      "test_file": "skills/story/directing-and-storyboarding/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "DS-001",
+        "DS-002",
+        "DS-003",
+        "DS-004",
+        "DS-005",
+        "DS-006",
+        "DS-007",
+        "DS-008",
+        "DS-009",
+        "DS-010"
+      ]
+    },
+    {
+      "name": "screenplay-writing",
+      "skill_file": "skills/story/screenplay-writing/SKILL.md",
+      "test_file": "skills/story/screenplay-writing/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "SW-001",
+        "SW-002",
+        "SW-003",
+        "SW-004",
+        "SW-005",
+        "SW-006",
+        "SW-007",
+        "SW-008",
+        "SW-009",
+        "SW-010",
+        "SW-011",
+        "SW-012"
+      ]
+    },
+    {
+      "name": "cinematography",
+      "skill_file": "skills/visual/cinematography/SKILL.md",
+      "test_file": "skills/visual/cinematography/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "CIN-001",
+        "CIN-002",
+        "CIN-003",
+        "CIN-004",
+        "CIN-005",
+        "CIN-006",
+        "CIN-007",
+        "CIN-008",
+        "CIN-009",
+        "CIN-010"
+      ]
+    },
+    {
+      "name": "film-editing",
+      "skill_file": "skills/visual/film-editing/SKILL.md",
+      "test_file": "skills/visual/film-editing/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "FE-001",
+        "FE-002",
+        "FE-003",
+        "FE-004",
+        "FE-005",
+        "FE-006",
+        "FE-007",
+        "FE-008",
+        "FE-009",
+        "FE-010"
+      ]
+    },
+    {
+      "name": "production-design-and-visual-bible",
+      "skill_file": "skills/visual/production-design-and-visual-bible/SKILL.md",
+      "test_file": "skills/visual/production-design-and-visual-bible/tests/acceptance-cases.md",
+      "case_count": 10,
+      "case_ids": [
+        "PD-001",
+        "PD-002",
+        "PD-003",
+        "PD-004",
+        "PD-005",
+        "PD-006",
+        "PD-007",
+        "PD-008",
+        "PD-009",
+        "PD-010"
+      ]
+    },
+    {
+      "name": "visual-continuity-and-artifact-inspection",
+      "skill_file": "skills/visual/visual-continuity-and-artifact-inspection/SKILL.md",
+      "test_file": "skills/visual/visual-continuity-and-artifact-inspection/tests/acceptance-cases.md",
+      "case_count": 12,
+      "case_ids": [
+        "VC-001",
+        "VC-002",
+        "VC-003",
+        "VC-004",
+        "VC-005",
+        "VC-006",
+        "VC-007",
+        "VC-008",
+        "VC-009",
+        "VC-010",
+        "VC-011",
+        "VC-012"
+      ]
+    }
+  ]
+}
