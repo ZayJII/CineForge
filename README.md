@@ -163,7 +163,7 @@ The intended delivery targets include:
 - Landscape: 16:9, 1920×1080.
 - Portrait: 9:16, 1080×1920, with intentional recomposition rather than an automatic center crop.
 - Frame rate: 24 fps.
-- Separate short-form and long-form production profiles, with explicit duration boundaries to be defined in the relevant configuration.
+- Separate short-form and long-form production profiles: short-form is under 180 seconds, long-form is over 180 seconds, and an exactly 180-second project must explicitly select its profile.
 
 These are target standards; actual export support will be implemented and validated as the project develops.
 
