@@ -81,7 +81,7 @@ The GitHub Actions workflow is configured to:
 3. validate the acceptance-case schema and generated index;
 4. validate the reference-film fixture and its scenario/run-record contracts.
 
-The latest observed workflow run #90 (after the fixture validator, evidence recorder, and broad tool/test path filters were added) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
+The latest observed workflow run #93 (after the fixture validator, evidence recorder, and broad tool/test path filters were added) terminated before job steps: GitHub reported `runner_id=0`, an empty runner name, and `steps=[]`. This is a runner-assignment failure, not evidence that the Python validators or tests failed. CI execution remains **unverified**. Do not report the new validators or their unit tests as passing until they have actually run.
 
 ## 6. Remaining release blockers
 
