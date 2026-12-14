@@ -158,11 +158,16 @@ The first two recommendations have been implemented in the repository:
 
 The Python validators and unit tests have not yet been executed in this environment. The workflow must run on an assigned runner before their automated results can be reported.
 
+The orchestrator context split is now implemented and statically audited:
+1. The always-loaded entry point was reduced from 35,530 to 17,538 characters (50.6% source-size reduction).
+2. Four task-scoped references now hold stage routing/gates, authority/state/handoffs, recovery/invalidation, and quality/rights/delivery detail.
+3. The core entry point retains the critical invariants and explicitly instructs the host to load only relevant references.
+4. Acceptance coverage increased from 24 to 25 cases with ORCH-025 for selective reference loading.
+
 Remaining work, in order:
-1. Split the oversized orchestrator entry point safely into a concise activation skill plus on-demand references, preserving all authority, approval, routing, and recovery safeguards.
-2. Create host-neutral evaluation fixtures and repeatable run records for the reference short film and cross-skill handoffs.
-3. Select the host agent and implement its adapter only after its loading/tool contract is known.
-4. Execute direct and integration evaluations, then benchmark Kokoro, FFmpeg, OCR, CPU, RAM, disk, and render time on the target environment.
+1. Create host-neutral evaluation fixtures and repeatable run records for the reference short film and cross-skill handoffs.
+2. Select the host agent and implement its adapter only after its loading/tool contract is known.
+3. Execute direct and integration evaluations, then benchmark actual context use, Kokoro, FFmpeg, OCR, CPU, RAM, disk, and render time on the target environment.
 
 ## 6. Audit decision
 
