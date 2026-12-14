@@ -80,7 +80,7 @@ def parse_acceptance_cases(text: str, source: str = "<memory>") -> tuple[list[di
             if not parsed.get(name, "").strip():
                 errors.append(f"{source}: {case_id} has empty field '{name}'")
 
-        if parsed.get("Result vocabulary") != RESULT_VOCABULARY:
+        if parsed.get("Result vocabulary", "").rstrip(".") != RESULT_VOCABULARY:
             errors.append(f"{source}: {case_id} has unsupported result vocabulary")
 
         cases.append({"id": case_id, "title": title, "evaluator": evaluator})
