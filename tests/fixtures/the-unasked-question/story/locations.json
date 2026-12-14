@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "locations": [
+    {
+      "location_id": "loc_archive",
+      "name": "Municipal Archive",
+      "status": "approved",
+      "visual_anchors": ["green metal shelving", "analog wall clock", "amber desk lamp", "frosted recording-booth glass"],
+      "lighting": ["cool overhead fluorescent", "warm practical desk lamp"],
+      "spatial_rules": ["recording booth is behind the main desk", "wall clock remains visible from the desk angle"]
+    }
+  ]
+}
