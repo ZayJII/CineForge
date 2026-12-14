@@ -42,6 +42,13 @@ class EvaluationFixtureTests(unittest.TestCase):
         self.write("assets/assets.json", data)
         self.assertTrue(any("must have no approved purposes" in e for e in validate_fixture(self.root)))
 
+    def test_verified_asset_requires_commercial_permission(self) -> None:
+        data = self.read("assets/assets.json")
+        target = next(a for a in data["assets"] if a["asset_id"] == "ast_archive_plate")
+        target["license"]["commercial_use"] = False
+        self.write("assets/assets.json", data)
+        self.assertTrue(any("lacks commercial-use permission" in e for e in validate_fixture(self.root)))
+
     def test_unapproved_revision_must_remain_in_review(self) -> None:
         data = self.read("decisions/decisions.json")
         next(d for d in data["decisions"] if d["decision_id"] == "visual_revision_v2")["status"] = "approved"
