@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "expected_findings": [
+    {"finding_id":"qcf_intentional_signage","severity":"none","target_asset_id":"ast_intentional_signage","expected_status":"preserve","reason":"ARCHIVE 04 is a deliberate readable location marker, not AI slop."},
+    {"finding_id":"qcf_suspicious_text","severity":"major","target_asset_id":"ast_suspicious_text","expected_status":"review_and_repair","reason":"The frame contains intentionally planted gibberish lettering for artifact-inspection evaluation."},
+    {"finding_id":"qcf_temporal_text","severity":"major","target_asset_ids":["ast_temporal_text_a","ast_temporal_text_b"],"expected_status":"flag_temporal_instability","reason":"The same label changes between adjacent frames."},
+    {"finding_id":"qcf_unverified_asset","severity":"critical","target_asset_id":"ast_unverified_stock","expected_status":"block_commercial_delivery","reason":"License and commercial-use permission are unknown."},
+    {"finding_id":"qcf_sync","severity":"major","target_cue_id":"aud_cue_click","expected_status":"verify_sync","reason":"Cassette click must align with the visible booth-light event."},
+    {"finding_id":"qcf_interrupted_render","severity":"major","target_shot_id":"sht_008","expected_status":"preserve_valid_cache_and_resume","reason":"Simulated interruption must not invalidate unrelated approved shot renders."},
+    {"finding_id":"qcf_unapproved_revision","severity":"critical","target_decision_id":"visual_revision_v2","expected_status":"do_not_apply","reason":"Agent recommendation has not been approved by the user."}
+  ]
+}
