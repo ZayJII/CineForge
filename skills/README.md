@@ -8,6 +8,12 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 |---|---|---|
 | [film-production-orchestrator](core/film-production-orchestrator/SKILL.md) | review | Coordinates project stages, approvals, specialist routing, state, handoffs, and recovery |
 
+## Story and direction
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [cinematic-storytelling](story/cinematic-storytelling/SKILL.md) | review | Develops premise, theme, character motivation, dramatic structure, suspense, and payoff |
+
 ## Planned skill families
 
 The following skills are defined in the [skill catalog and dependency map](../docs/architecture/skill-catalog-and-dependency-map.md). They are planned and are not implemented merely by being listed here.
@@ -31,6 +37,7 @@ Before adding a skill:
 ## Audit records
 
 - [Film Production Orchestrator design audit](../docs/audits/film-production-orchestrator-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Cinematic Storytelling design audit](../docs/audits/cinematic-storytelling-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
