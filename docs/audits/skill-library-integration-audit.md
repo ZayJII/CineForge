@@ -10,6 +10,9 @@
 | Item | Expected | Verified |
 |---|---:|---:|
 | Skill entry points | 20 | 20 |
+| Required frontmatter records | 20 | 20 |
+| Complete 13-section specifications | 20 | 20 |
+| Shared output envelopes | 20 | 20 |
 | Acceptance-test files | 20 | 20 |
 | Static design audit reports | 20 | 20 |
 | Acceptance-test definitions | 230 | 230 |
