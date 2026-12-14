@@ -1,6 +1,6 @@
 # CineForge Skill Catalog and Dependency Map
 
-**Status:** Proposed skill inventory — defines intended skill boundaries and implementation order.
+**Status:** Current skill catalog and implementation map — all 20 skill entry points, test suites, and static audits are present; runtime approval remains pending.
 **Purpose:** Prevent overlapping responsibilities, unnecessary skill fragmentation, and circular handoffs.
 **Depends on:** [Production Architecture](production-architecture.md), [Orchestrator Stage Transitions](orchestrator-stage-transitions.md), [Skill Specification Standard](../standards/skill-specification-standard.md), and [Project State and Artifact Contracts](project-state-and-artifact-contracts.md).
 
@@ -205,3 +205,19 @@ Before approving an individual skill:
 - record the audit result and unresolved issues.
 
 **Next design task:** define a compact evaluation project and test matrix to validate skill behavior and end-to-end handoffs before implementing the full catalog.
+
+## 14. Current implementation status
+
+The repository now contains all 20 skill entry points listed in this catalog. Each has a `SKILL.md`, a dedicated acceptance-test file, and a static design audit report.
+
+- **Skill specifications:** 20 / 20 present.
+- **Acceptance-test definitions:** 230 total across the current skill suites.
+- **Static design audits:** 20 / 20 present.
+- **Runtime execution:** pending.
+- **Target VM performance benchmarks:** pending.
+- **Skill approval status:** all remain `review` until runtime and integration evidence is recorded.
+
+The presence of a skill file means its specification has been drafted. It does not mean the host agent has loaded it, that the tests have passed, or that any media tool has executed successfully.
+
+The optional `ai-media-production` skill is not required for a complete production path. When generation is unavailable, the orchestrator must use a suitable researched asset, a practical lightweight production method, or request a revised shot plan.
+
