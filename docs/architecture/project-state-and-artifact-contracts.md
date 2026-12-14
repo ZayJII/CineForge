@@ -204,6 +204,8 @@ Required logical fields:
 - source URL or provider/reference where applicable;
 - creator or rights holder when known;
 - license name and source evidence;
+- rights status: unverified, verified, restricted, or rejected;
+- verification date and evidence location, when checked;
 - access/acquisition date;
 - attribution text or requirements;
 - commercial-use and modification permissions as verified;
@@ -212,7 +214,7 @@ Required logical fields:
 - checksum where practical;
 - status and review findings.
 
-License fields must distinguish verified facts from unknown values. Unknown rights status is not permission. Assets with unresolved rights must be excluded from final commercial delivery until resolved.
+License fields must distinguish verified facts from unknown values. The rights status describes the result of a documented review, not an assumption based on a platform name or download button. Unknown or unverified rights are not permission. Assets with unverified, restricted, or rejected rights must be excluded from final commercial delivery unless the restriction is resolved and the record is updated with evidence.
 
 For generated assets, record the generating tool or model when known, relevant prompt/reference provenance where appropriate, generation date, and any usage terms that apply. Do not claim a generated asset is copyright-free merely because it was AI-generated.
 
