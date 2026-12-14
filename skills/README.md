@@ -21,6 +21,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | Skill | Status | Responsibility |
 |---|---|---|
 | [kokoro-tts-production](audio/kokoro-tts-production/SKILL.md) | review | Normalizes speech text, manages pronunciation and voice identity, and checks Kokoro takes |
+| [sound-design-and-audio-post](audio/sound-design-and-audio-post/SKILL.md) | review | Plans ambience, foley, effects, music, synchronization, and mixing |
 
 ## Visual craft
 
@@ -62,6 +63,7 @@ Before adding a skill:
 - [Production Design and Visual Bible design audit](../docs/audits/production-design-and-visual-bible-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Film Editing design audit](../docs/audits/film-editing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Kokoro TTS Production design audit](../docs/audits/kokoro-tts-production-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Sound Design and Audio Post design audit](../docs/audits/sound-design-and-audio-post-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
