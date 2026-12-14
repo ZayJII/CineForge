@@ -57,9 +57,11 @@ Copy one block per case.
 ### `<TEST-ID>` — `<short title>`
 
 - **Status:** `NOT RUN`
+- **Evaluator type:** `automated / human / hybrid`
 - **Skill version:** 
 - **Input/fixture:** 
 - **Expected behavior:** 
+- **Prohibited behavior:** 
 - **Observed behavior:** 
 - **Evidence:** artifact IDs, paths, screenshots, logs, audio/video timecodes, or tool outputs.
 - **Reviewer notes:** 
