@@ -147,7 +147,7 @@ When an approved design changes, create a new version and identify affected char
 
 ## 7. Output contract
 
-Return the shared output envelope. The visual bible should include:
+Return the shared output envelope: `status`, `summary`, `artifacts_created_or_updated`, `decisions`, `assumptions`, `findings`, and `next_skill_or_stage`. The visual bible should include:
 - project and visual-bible ID/version/status;
 - visual concept and intended audience impression;
 - palette/contrast/texture/material rules;
