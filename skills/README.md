@@ -30,6 +30,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 |---|---|---|
 | [ai-slop-prevention-and-humanization](quality/ai-slop-prevention-and-humanization/SKILL.md) | review | Reviews specificity, natural dialogue, emotion, pacing, and deliberate style |
 | [production-quality-control](quality/production-quality-control/SKILL.md) | review | Runs evidence-based cross-domain checks and final release gates |
+| [delivery-and-publishing](quality/delivery-and-publishing/SKILL.md) | review | Packages approved masters, variants, subtitles, credits, and publishing materials |
 
 ## Engineering
 
@@ -97,6 +98,7 @@ Before adding a skill:
 - [Render Cache and Resource Optimization design audit](../docs/audits/render-cache-and-resource-optimization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [AI Slop Prevention and Humanization design audit](../docs/audits/ai-slop-prevention-and-humanization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Production Quality Control design audit](../docs/audits/production-quality-control-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Delivery and Publishing design audit](../docs/audits/delivery-and-publishing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
