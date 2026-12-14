@@ -67,7 +67,7 @@ Generate the tiny original media inputs without third-party libraries:
 python tools/generate_evaluation_media.py --output-dir /tmp/cineforge-eval-media
 ```
 
-The generator creates PGM frames for intentional signage, suspicious lettering, and adjacent-frame text instability; a short original WAV cue; a deliberately corrupt media file; and a SHA-256 manifest. It does not download media, call AI, or claim a film render.
+The generator creates PGM frames for intentional signage, suspicious lettering, adjacent-frame text instability, and lamp-on/lamp-off states; a two-second original WAV cue beginning at 1.0 seconds; a deliberately corrupt media file; and a SHA-256 manifest. The optional FFmpeg command creates a two-second low-resolution A/V fixture with the lamp event and click aligned at 1.0 seconds. It does not download media, call AI, or claim a film render.
 
 Validate fixture structure:
 
