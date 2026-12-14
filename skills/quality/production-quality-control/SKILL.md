@@ -109,7 +109,7 @@ An exception may be accepted only by the authorized user/project owner and only 
 - date;
 - any restriction on distribution.
 
-Rights blockers and critical data-integrity failures cannot be waived by a generic "looks fine" approval.
+A blocker cannot be waived by a generic "looks fine" approval. Rights blockers and critical data-integrity failures remain blocking until their underlying evidence is resolved.
 
 ## 5. Workflow
 
