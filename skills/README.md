@@ -29,6 +29,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | Skill | Status | Responsibility |
 |---|---|---|
 | [asset-research-and-selection](assets/asset-research-and-selection/SKILL.md) | review | Finds and compares footage, images, music, and sound assets |
+| [asset-rights-and-attribution](assets/asset-rights-and-attribution/SKILL.md) | review | Verifies intended-use permissions, provenance, and attribution requirements |
 
 ## Visual craft
 
@@ -73,6 +74,7 @@ Before adding a skill:
 - [Sound Design and Audio Post design audit](../docs/audits/sound-design-and-audio-post-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Subtitles and Localization design audit](../docs/audits/subtitles-and-localization-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Asset Research and Selection design audit](../docs/audits/asset-research-and-selection-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Asset Rights and Attribution design audit](../docs/audits/asset-rights-and-attribution-design-audit.md) — static specification consistency checks; runtime/legal tests remain pending.
 
 ## Implementation status
 
