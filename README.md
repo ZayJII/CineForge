@@ -206,7 +206,7 @@ CineForge/
     └── quality/
 ```
 
-Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples. Run `python tools/validate_skill_library.py` from the repository root to check skill metadata, required sections, shared output fields, and test-file presence. This validator checks static structure only; it does not execute the acceptance cases or approve runtime behavior.
+Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples. Run `python -m unittest discover -s tools -p "test_*.py" -v` and `python tools/validate_skill_library.py` from the repository root. The first command tests the validator itself; the second checks skill metadata, required sections, shared output fields, and test-file presence. A GitHub Actions workflow is configured to run both on relevant changes. These checks are static and do not execute the 230 skill acceptance cases or approve runtime behavior.
 
 ## Contributing
 
