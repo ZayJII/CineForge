@@ -1,6 +1,6 @@
 # CineForge Evaluation Project and Test Matrix
 
-**Status:** Proposed validation plan — defines a small repeatable project for testing skills and end-to-end orchestration.
+**Status:** Evaluation plan with an original host-neutral fixture pack; runtime execution remains pending.
 **Purpose:** Prove that skills work together, handle edge cases, preserve user control, and remain practical on the target CPU-only environment.
 **Depends on:** [Production Architecture](production-architecture.md), [Orchestrator Stage Transitions](orchestrator-stage-transitions.md), [Skill Specification Standard](../standards/skill-specification-standard.md), [Project State and Artifact Contracts](project-state-and-artifact-contracts.md), and [Skill Catalog](skill-catalog-and-dependency-map.md).
 
@@ -59,23 +59,26 @@ The story must not depend on an image/video generation API. If generation is ava
 
 ## 3. Test fixture pack
 
-Keep fixtures small and reusable. The first test pack should include:
+**Implemented:** [The Unasked Question fixture](../../tests/fixtures/the-unasked-question/README.md) is the canonical host-neutral benchmark pack. It includes canonical project JSON, approved and unapproved decisions, screenplay/scene IDs, character and location continuity constraints, eight shot records, asset provenance and rights states, separate script/subtitle/TTS text, a pronunciation lexicon, audio cue metadata, expected QC findings, ten evaluation scenarios, and a baseline run record with every scenario marked `NOT RUN`.
 
-- a short sample screenplay with stable scene IDs;
-- a character reference and a location reference;
-- a small set of still images or short licensed clips;
-- a legitimate text-overlay example;
-- a gibberish or distorted-text sample frame;
-- a temporal text sample where lettering changes across adjacent frames;
-- a short dialogue script containing numbers, units, abbreviations, names, and ambiguous terms;
-- a pronunciation lexicon fixture;
-- a clean voice sample and one deliberately problematic TTS sample, if available;
-- ambience, one sound effect, and one music cue with documented rights;
-- one verified asset-rights record and one unverified rights record;
-- a small valid media file and a deliberately invalid/corrupt media fixture;
-- expected QC findings and expected repaired/accepted outcomes.
+Generate the tiny original media inputs without third-party libraries:
 
-Use public-domain, original, or properly licensed fixtures. Do not commit copyrighted commercial footage, music, or fonts merely to make a test convenient.
+```bash
+python tools/generate_evaluation_media.py --output-dir /tmp/cineforge-eval-media
+```
+
+The generator creates PGM frames for intentional signage, suspicious lettering, and adjacent-frame text instability; a short original WAV cue; a deliberately corrupt media file; and a SHA-256 manifest. It does not download media, call AI, or claim a film render.
+
+Validate fixture structure:
+
+```bash
+python tools/validate_evaluation_fixtures.py
+python -m unittest discover -s tools -p "test_*.py" -v
+```
+
+The validator checks schema presence, canonical record paths, IDs and cross-references, rights-state invariants, script/subtitle/TTS separation, required QC conditions, and the ten `NOT RUN` scenarios. These are fixture-integrity checks only; they do not evaluate an AI agent, OCR quality, Kokoro pronunciation, editing, or final-film craft.
+
+Do not commit copyrighted commercial footage, music, or fonts merely to make a test convenient.
 
 ## 4. Skill-level test matrix
 
@@ -257,4 +260,4 @@ The initial CineForge skill system is ready for broader implementation only when
 - the target VM's resource behavior has been measured;
 - skill and integration tests are repeatable and documented.
 
-**Implementation note:** This plan defines the evaluation method. It does not claim that the reference film, fixtures, tests, or runtime have already been built.
+**Implementation boundary:** The reference project records, generated-media fixture script, static fixture validator, and ten-scenario run template now exist. The film itself has not been rendered, no host agent has been evaluated, and all runtime scenarios remain NOT RUN.
