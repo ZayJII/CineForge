@@ -38,37 +38,21 @@ CineForge is intended for narrative filmmaking: horror, mystery, thriller, drama
 7. **Quality control** — narrative, visual artifacts, unwanted text, continuity, pronunciation, audio, synchronization, licensing, and technical checks.
 8. **Delivery** — masters, platform-specific versions, trailers, posters, and publishing materials.
 
-## Planned skill architecture
+## Skill architecture
 
-### Core skills
+CineForge contains 20 specialist skill specifications grouped around one existing host AI agent. The skills are knowledge/workflow modules, not separate autonomous agents. The orchestrator owns stage transitions and routes work to specialists.
 
-| Skill | Responsibility |
-|---|---|
-| `film-production-orchestrator` | Coordinates the production pipeline and invokes specialist skills in the right order. |
-| `cinematic-storytelling` | Narrative structure, conflict, character, emotion, pacing, suspense, and payoff. |
-| `screenplay-writing` | Screenplay format, scenes, dialogue, action, and revisions. |
-| `cinematography` | Shot selection, framing, angles, movement, composition, and lighting. |
-| `visual-continuity` | Consistency of characters, wardrobe, locations, props, time, and atmosphere. |
-| `film-editing` | Timeline design, rhythm, montage, transitions, and visual storytelling. |
-| `audio-production` | Voice, dialogue direction, ambience, sound effects, music, mixing, and synchronization. |
-| `production-quality-control` | Creative and technical review, defect detection, and delivery checks. |
-| `ai-slop-prevention` | Detects generic storytelling, cliché patterns, repetitive visuals, stiff dialogue, mismatched emotion, and unmotivated editing. |
-| `humanization-and-naturalism` | Improves specificity, character voice, believable performance, visual intention, and natural scene behavior without forcing photorealism. |
-| `visual-text-artifact-detection` | Finds unwanted generated lettering, text strips, gibberish, fake subtitles, accidental logos, and other text contamination in images and footage. |
-| `kokoro-tts-production` | Prepares speech text, manages pronunciation, directs voice performance, and validates generated audio. |
-| `final-film-quality-gate` | Applies the final narrative, visual, audio, subtitle, synchronization, licensing, and export acceptance checks. |
+- **Core:** production orchestration.
+- **Story and direction:** storytelling, screenplay writing, directing/storyboarding.
+- **Visual craft:** cinematography, visual bible, continuity/artifact inspection, editing.
+- **Audio and language:** Kokoro TTS, sound design/audio post, subtitles/localization.
+- **Asset intelligence:** asset research, rights/attribution, optional AI media production.
+- **Engineering:** Python automation, FFmpeg engineering, render cache/resource optimization.
+- **Quality and delivery:** humanization, production QC, delivery/publishing.
 
-### Supporting skill areas
+See the [skill index](skills/README.md) for every module, ownership boundary, status, test suite, and audit record. The [skill catalog](docs/architecture/skill-catalog-and-dependency-map.md) defines dependencies and implementation order.
 
-- **Story and direction:** character development, storyboarding, shot planning, directing, and production design.
-- **Visual craft:** camera language, color grading, composition, and continuity.
-- **Audio craft:** dialogue and performance direction, Kokoro text normalization, pronunciation dictionaries, sound design, audio-visual synchronization, and subtitle production.
-- **Humanization and quality intelligence:** AI-slop prevention, natural dialogue, cinematic pacing, visual-artifact inspection, text-artifact detection, temporal consistency, and final-film quality gates.
-- **Asset intelligence:** stock-footage research, asset selection, license compliance, attribution, and asset-library management.
-- **Production engineering:** FFmpeg workflows, Python media automation, image processing, Kokoro TTS integration, render optimization, caching, and media validation.
-- **Delivery:** quality assurance, export profiles, trailers, posters, and YouTube packaging.
-
-The orchestrator should coordinate these skills sequentially and pass structured production context between them. It should not assume that every task needs every skill. Related capabilities should be grouped into coherent modules rather than split into many tiny skills; shared standards and test cases should prevent contradictory instructions.
+**Current maturity:** all 20 skill entry points, acceptance-test definitions, and static design audits are present. Skills remain in `review` until their runtime tests pass on the intended host agent and CPU-only environment. Optional AI media generation is not a required dependency.
 
 ## Technical direction
 
@@ -169,8 +153,8 @@ These are target standards; actual export support will be implemented and valida
 
 ## Skills
 
-- [Skill index](skills/README.md) — implemented and planned skill families, status, and authoring rules.
-- [Film Production Orchestrator](skills/core/film-production-orchestrator/SKILL.md) — first specialist skill, currently in review with acceptance tests and a worked handoff example.
+- [Skill index](skills/README.md) — all 20 skill modules, status, tests, and audit records.
+- [Evaluation project and test matrix](docs/standards/evaluation-project-and-test-matrix.md) — reference film, integration cases, and resource measurements.
 
 ## Design documents
 
@@ -187,18 +171,15 @@ These documents are proposed specifications. They describe the intended system a
 
 ## Development roadmap
 
-1. **Foundation** — project documentation, conventions, license, and skill specification format.
-2. **Production intelligence** — orchestrator, storytelling, screenplay, and directing knowledge.
-3. **Visual intelligence** — cinematography, art direction, storyboards, and continuity.
-4. **Humanization and quality intelligence** — AI-slop prevention, natural dialogue, visual artifact inspection, and text integrity.
-5. **Audio intelligence** — Kokoro normalization and pronunciation, performance direction, sound design, subtitles, and synchronization.
-6. **Production engineering** — FFmpeg, Python automation, OCR-assisted inspection, asset handling, caching, and optimization.
-7. **Quality and delivery** — integrated review gates, licensing checks, export validation, and publishing packages.
-8. **Evaluation** — realistic test projects, skill-level checks, pronunciation test suites, artifact test frames, and end-to-end production trials.
+1. **Foundation and architecture** — documentation, state contracts, stage gates, skill catalog, and authoring standard.
+2. **Skill specifications** — 20 specialist skill entry points, acceptance cases, examples, and static audits.
+3. **Runtime integration** — load the skills in the chosen host agent and validate handoffs/state persistence.
+4. **Target-environment validation** — execute the evaluation film, benchmark Kokoro/OCR/FFmpeg, and test CPU/RAM/cache recovery.
+5. **Approval and release** — promote only skills whose runtime tests pass and whose integration dependencies are verified.
 
-Each skill should be developed with substantial domain knowledge, a practical workflow, decision rules, technical guidance, quality standards, failure handling, examples, and references. Skills should be tested with real tasks before being treated as production-ready.
+The skill specifications and static audits are complete as repository content. Runtime integration, execution of acceptance tests, and target-VM benchmarks remain future work. Do not treat documentation completion as proof that the runtime is operational.
 
-## Repository structure (planned)
+## Repository structure
 
 ```text
 CineForge/
@@ -208,20 +189,18 @@ CineForge/
 ├── docs/
 │   ├── architecture/
 │   ├── standards/
-│   └── decisions/
-├── skills/
-│   ├── core/
-│   ├── story/
-│   ├── visual/
-│   ├── audio/
-│   ├── assets/
-│   ├── engineering/
-│   └── delivery/
-├── tools/
-└── examples/
+│   └── audits/
+└── skills/
+    ├── core/
+    ├── story/
+    ├── visual/
+    ├── audio/
+    ├── assets/
+    ├── engineering/
+    └── quality/
 ```
 
-This is an intended structure and may evolve as the skill format and implementation become clearer.
+Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples in their entry point. Audit reports record static specification checks separately from runtime test execution.
 
 ## Contributing
 
