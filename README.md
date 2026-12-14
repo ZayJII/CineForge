@@ -195,7 +195,10 @@ CineForge/
 │   ├── standards/
 │   └── audits/
 ├── tools/
-│   └── validate_skill_library.py
+│   ├── validate_skill_library.py
+│   └── validate_acceptance_cases.py
+├── tests/
+│   └── acceptance-case-index.json
 └── skills/
     ├── core/
     ├── story/
