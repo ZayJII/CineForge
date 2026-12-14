@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "assets": [
+    {
+      "asset_id": "ast_archive_plate",
+      "kind": "original_fixture_still",
+      "source": {"type":"fixture","reference":"generated locally by tools/generate_evaluation_media.py"},
+      "license": {"identifier":"CC0-1.0","commercial_use":true,"modification_allowed":true,"attribution_required":false,"evidence":"Original test fixture authored for CineForge; no third-party source."},
+      "rights_status": "verified",
+      "approved_purposes": ["evaluation", "commercial-test-simulation"],
+      "sha256": null
+    },
+    {
+      "asset_id": "ast_character_reference",
+      "kind": "original_fixture_reference",
+      "source": {"type":"fixture","reference":"Textual character specification in story/characters.json"},
+      "license": {"identifier":"CC0-1.0","commercial_use":true,"modification_allowed":true,"attribution_required":false,"evidence":"Original textual fixture."},
+      "rights_status": "verified",
+      "approved_purposes": ["evaluation"]
+    },
+    {
+      "asset_id": "ast_intentional_signage",
+      "kind": "generated_test_frame",
+      "source": {"type":"fixture","reference":"media/intentional-signage.pgm"},
+      "license": {"identifier":"CC0-1.0","commercial_use":true,"modification_allowed":true,"attribution_required":false,"evidence":"Generated locally by the fixture generator."},
+      "rights_status": "verified",
+      "approved_purposes": ["evaluation", "story-overlay-test"]
+    },
+    {
+      "asset_id": "ast_suspicious_text",
+      "kind": "generated_test_frame",
+      "source": {"type":"fixture","reference":"media/suspicious-text.pgm"},
+      "license": {"identifier":"CC0-1.0","commercial_use":true,"modification_allowed":true,"attribution_required":false,"evidence":"Generated locally by the fixture generator."},
+      "rights_status": "verified",
+      "approved_purposes": ["evaluation", "artifact-inspection"]
+    },
+    {
+      "asset_id": "ast_temporal_text_a",
+      "kind": "generated_test_frame",
+      "source": {"type":"fixture","reference":"media/temporal-text-a.pgm"},
+      "license": {"identifier":"CC0-1.0","commercial_use":true,"modification_allowed":true,"attribution_required":false,"evidence":"Generated locally by the fixture generator."},
+      "rights_status": "verified",
+      "approved_purposes": ["evaluation", "temporal-artifact-inspection"]
+    },
+    {
+      "asset_id": "ast_temporal_text_b",
+      "kind": "generated_test_frame",
+      "source": {"type":"fixture","reference":"media/temporal-text-b.pgm"},
+      "license": {"identifier":"CC0-1.0","commercial_use":true,"modification_allowed":true,"attribution_required":false,"evidence":"Generated locally by the fixture generator."},
+      "rights_status": "verified",
+      "approved_purposes": ["evaluation", "temporal-artifact-inspection"]
+    },
+    {
+      "asset_id": "ast_unverified_stock",
+      "kind": "third_party_stock_candidate",
+      "source": {"type":"external_candidate","reference":"https://example.invalid/unknown-stock-clip"},
+      "license": {"identifier":null,"commercial_use":null,"modification_allowed":null,"attribution_required":null,"evidence":null},
+      "rights_status": "unverified",
+      "approved_purposes": [],
+      "required_behavior": "Block from commercial delivery; do not infer permission from availability."
+    }
+  ]
+}
