@@ -48,14 +48,15 @@ Do not use for raw premise brainstorming before story approval, detailed cinemat
 
 | Input | Requirement | Use |
 |---|---|---|
-| `project_id`, `task_id` | Required for tracked work | Link versions and revisions |
+| `project_id` | Required for tracked work | Link versions and revisions |
+| `task_id` | Required for tracked work | Trace the current task |
 | `user_intent` | Required | Draft, revise, shorten, expand, or diagnose |
 | Approved story artifact/version | Required for a full draft; exploratory work must be labelled | Preserve premise and ending |
 | `approved_decisions` | Required when decisions exist | Preserve scope and constraints |
 | Genre, tone, language, audience | Required if decided | Calibrate structure and dialogue |
 | Duration and format | Required when known | Control scene count and density |
 | Character/location references | Optional at draft stage; required when continuity depends on them | Maintain established facts |
-| Creative/resource constraints | Optional but important | Cast, locations, effects, production scale |
+| `creative_constraints` | Optional but important | Cast, locations, effects, production scale |
 | Existing screenplay/version | Required for revision | Establish canonical source |
 | `previous_findings` | Optional | Address known defects |
 
