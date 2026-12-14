@@ -12,6 +12,7 @@ on:
       - "tools/validate_evaluation_fixtures.py"
       - "tools/test_validate_evaluation_fixtures.py"
       - "tools/generate_evaluation_media.py"
+      - "tools/test_generate_evaluation_media.py"
       - "tools/evaluation_run.py"
       - "tools/test_evaluation_run.py"
       - "docs/standards/evaluation-project-and-test-matrix.md"
