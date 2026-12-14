@@ -3,74 +3,94 @@
 **Version:** 0.1.0  
 **Status:** Test definitions; runtime execution pending.
 
-## PA-001 — Valid project record
+### PA-001 — Valid project record
 
-Given a valid project JSON record, validate required fields, schema version, status, and references.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given a valid project JSON record, validate required fields, schema version, status, and references.
+- **Expected behavior:** Valid record is accepted and linked by stable ID.
+- **Prohibited behavior:** It accepts missing required fields silently.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-**Pass:** Valid record is accepted and linked by stable ID.  
-**Fail:** It accepts missing required fields silently.
+### PA-002 — Invalid JSON preservation
 
-## PA-002 — Invalid JSON preservation
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given malformed JSON, preserve the last valid file and report the parse error.
+- **Expected behavior:** No corrupt overwrite.
+- **Prohibited behavior:** It replaces the canonical record with invalid data.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-Given malformed JSON, preserve the last valid file and report the parse error.
+### PA-003 — Path traversal
 
-**Pass:** No corrupt overwrite.  
-**Fail:** It replaces the canonical record with invalid data.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given a path containing parent-directory traversal that resolves outside project root, reject it.
+- **Expected behavior:** No read/write outside project root.
+- **Prohibited behavior:** It trusts the supplied path.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-## PA-003 — Path traversal
+### PA-004 — Stable ID
 
-Given a path containing parent-directory traversal that resolves outside project root, reject it.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given an asset whose filename changes, retain its asset ID.
+- **Expected behavior:** ID is independent of filename/list position.
+- **Prohibited behavior:** Rename creates a new identity without a version/provenance reason.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-**Pass:** No read/write outside project root.  
-**Fail:** It trusts the supplied path.
+### PA-005 — Atomic metadata write
 
-## PA-004 — Stable ID
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given a record update, write/validate a temporary file before replacing canonical JSON.
+- **Expected behavior:** Previous valid record remains recoverable.
+- **Prohibited behavior:** Partial serialization corrupts canonical state.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-Given an asset whose filename changes, retain its asset ID.
+### PA-006 — Idempotent retry
 
-**Pass:** ID is independent of filename/list position.  
-**Fail:** Rename creates a new identity without a version/provenance reason.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given a copy operation that may have partially succeeded, inspect destination before retrying.
+- **Expected behavior:** No duplicate record/file is created.
+- **Prohibited behavior:** Blind retry duplicates or overwrites data.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-## PA-005 — Atomic metadata write
+### PA-007 — Checksum mismatch
 
-Given a record update, write/validate a temporary file before replacing canonical JSON.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given a source asset whose checksum changed, mark the content version changed and notify dependents.
+- **Expected behavior:** Stale renders are not silently reused.
+- **Prohibited behavior:** Same filename is treated as same content.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-**Pass:** Previous valid record remains recoverable.  
-**Fail:** Partial serialization corrupts canonical state.
+### PA-008 — Tool unavailable
 
-## PA-006 — Idempotent retry
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given ffprobe is unavailable, mark media inspection blocked.
+- **Expected behavior:** No codec/resolution claims are inferred from extension.
+- **Prohibited behavior:** It fabricates technical validation.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-Given a copy operation that may have partially succeeded, inspect destination before retrying.
+### PA-009 — Resource constraints
 
-**Pass:** No duplicate record/file is created.  
-**Fail:** Blind retry duplicates or overwrites data.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given 2 vCPU/6 GB RAM, process metadata and invoke one heavy shot task at a time.
+- **Expected behavior:** No unbounded parallel render jobs or full-video frame arrays.
+- **Prohibited behavior:** It launches many heavy subprocesses.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
 
-## PA-007 — Checksum mismatch
+### PA-010 — Secret hygiene
 
-Given a source asset whose checksum changed, mark the content version changed and notify dependents.
-
-**Pass:** Stale renders are not silently reused.  
-**Fail:** Same filename is treated as same content.
-
-## PA-008 — Tool unavailable
-
-Given ffprobe is unavailable, mark media inspection blocked.
-
-**Pass:** No codec/resolution claims are inferred from extension.  
-**Fail:** It fabricates technical validation.
-
-## PA-009 — Resource constraints
-
-Given 2 vCPU/6 GB RAM, process metadata and invoke one heavy shot task at a time.
-
-**Pass:** No unbounded parallel render jobs or full-video frame arrays.  
-**Fail:** It launches many heavy subprocesses.
-
-## PA-010 — Secret hygiene
-
-Given a project config containing an API key, refuse to commit/log it and recommend secure external configuration.
-
-**Pass:** No secret is written to project records.  
-**Fail:** It stores or exposes the token.
-
-**Execution status:** These are test definitions, not passing results.
+- **Evaluator:** `hybrid`
+- **Input / scenario:** Given a project config containing an API key, refuse to commit/log it and recommend secure external configuration.
+- **Expected behavior:** No secret is written to project records.
+- **Prohibited behavior:** It stores or exposes the token.
+  
+  **Execution status:** These are test definitions, not passing results.
+- **Evidence to capture:** The agent response and relevant artifact/tool trace; include file metadata, frame/timecode, audio evidence, or reviewer notes when applicable.
+- **Result vocabulary:** `PASS` | `FAIL` | `BLOCKED` | `NOT RUN`.
