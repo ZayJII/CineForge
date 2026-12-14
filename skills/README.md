@@ -16,6 +16,12 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [screenplay-writing](story/screenplay-writing/SKILL.md) | review | Converts approved story direction into a filmable, versioned screenplay and scene breakdown |
 | [directing-and-storyboarding](story/directing-and-storyboarding/SKILL.md) | review | Plans scene intent, blocking, performance beats, storyboards, and coverage |
 
+## Audio and language
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [kokoro-tts-production](audio/kokoro-tts-production/SKILL.md) | review | Normalizes speech text, manages pronunciation and voice identity, and checks Kokoro takes |
+
 ## Visual craft
 
 | Skill | Status | Responsibility |
@@ -55,6 +61,7 @@ Before adding a skill:
 - [Visual Continuity and Artifact Inspection design audit](../docs/audits/visual-continuity-and-artifact-inspection-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Production Design and Visual Bible design audit](../docs/audits/production-design-and-visual-bible-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Film Editing design audit](../docs/audits/film-editing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Kokoro TTS Production design audit](../docs/audits/kokoro-tts-production-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
