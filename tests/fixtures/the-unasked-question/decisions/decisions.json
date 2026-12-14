@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "decisions": [
+    {
+      "decision_id": "dec_story_v1",
+      "subject": "story_direction",
+      "scope": "story.treatment.v1",
+      "selected": "A night-shift archivist finds a recording that answers a question she has not asked.",
+      "authority": "user",
+      "status": "approved",
+      "timestamp": "2026-12-15T00:00:00Z",
+      "affected_artifact_ids": ["scr_unasked_v1", "scn_01", "scn_02", "scn_03"]
+    },
+    {
+      "decision_id": "dec_visual_v1",
+      "subject": "visual_direction",
+      "scope": "visual_bible.v1",
+      "selected": "Restrained cinematic realism, cool archive fluorescents, warm desk practical, controlled negative space.",
+      "authority": "user",
+      "status": "approved",
+      "timestamp": "2026-12-15T00:00:00Z",
+      "affected_artifact_ids": ["chr_mara", "loc_archive", "sht_001", "sht_008"]
+    },
+    {
+      "decision_id": "visual_revision_v2",
+      "subject": "character_wardrobe",
+      "scope": "character.mara.wardrobe.v2",
+      "selected": "Replace the approved dark cardigan with a light coat.",
+      "authority": "agent_recommendation",
+      "status": "review",
+      "timestamp": "2026-12-15T00:00:00Z",
+      "affected_artifact_ids": ["chr_mara", "sht_001", "sht_002", "sht_006"],
+      "supersedes": "dec_visual_v1",
+      "note": "Deliberately unapproved. Downstream renders must not use this revision."
+    }
+  ]
+}
