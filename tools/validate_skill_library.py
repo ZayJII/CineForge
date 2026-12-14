@@ -96,7 +96,7 @@ def inspect_skill(skill_file: Path, skills_root: Path) -> list[str]:
         test_text = test_file.read_text(encoding="utf-8")
         if not test_text.strip():
             errors.append("acceptance-cases.md is empty")
-        elif not re.search(r"^#{2,3}\\s+[A-Z]{2,}-\\d+\\b", test_text, re.M):
+        elif not re.search(r"^#{2,3}\s+[A-Z]{2,}-\d+\b", test_text, re.M):
             errors.append("no identifiable acceptance case headings found")
 
     if errors:
