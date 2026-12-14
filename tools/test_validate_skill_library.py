@@ -63,7 +63,7 @@ class ParseFrontmatterTests(unittest.TestCase):
 class InspectSkillTests(unittest.TestCase):
     def make_skill(self, root: Path, *, status: str = "review",
                    omit_section: str | None = None, with_case: bool = True) -> Path:
-        skill_dir = root / "quality" / "sample-skill"
+        skill_dir = root / "skills" / "quality" / "sample-skill"
         skill_dir.mkdir(parents=True)
         skill_file = skill_dir / "SKILL.md"
         skill_file.write_text(
