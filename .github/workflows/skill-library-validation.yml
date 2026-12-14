@@ -31,5 +31,8 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run validator unit tests
+        run: python -m unittest discover -s tools -p "test_*.py" -v
+
       - name: Run static skill-library validator
         run: python tools/validate_skill_library.py
