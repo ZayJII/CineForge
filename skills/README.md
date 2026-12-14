@@ -14,6 +14,7 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 |---|---|---|
 | [cinematic-storytelling](story/cinematic-storytelling/SKILL.md) | review | Develops premise, theme, character motivation, dramatic structure, suspense, and payoff |
 | [screenplay-writing](story/screenplay-writing/SKILL.md) | review | Converts approved story direction into a filmable, versioned screenplay and scene breakdown |
+| [directing-and-storyboarding](story/directing-and-storyboarding/SKILL.md) | review | Plans scene intent, blocking, performance beats, storyboards, and coverage |
 
 ## Planned skill families
 
@@ -40,6 +41,7 @@ Before adding a skill:
 - [Film Production Orchestrator design audit](../docs/audits/film-production-orchestrator-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Cinematic Storytelling design audit](../docs/audits/cinematic-storytelling-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 - [Screenplay Writing design audit](../docs/audits/screenplay-writing-design-audit.md) — static specification consistency checks; runtime tests remain pending.
+- [Directing and Storyboarding design audit](../docs/audits/directing-and-storyboarding-design-audit.md) — static specification consistency checks; runtime tests remain pending.
 
 ## Implementation status
 
