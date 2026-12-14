@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "language": "en-US",
+  "runtime_compatibility": "unverified-until-pinned",
+  "entries": [
+    {"term":"Mara Vale","preferred_spoken_form":"MAIR-uh VAYL","context":"character name","phoneme_override":null},
+    {"term":"Kokoro","preferred_spoken_form":"koh-KOH-roh","context":"TTS engine name","phoneme_override":null},
+    {"term":"API","preferred_spoken_form":"A P I","context":"initialism","phoneme_override":null}
+  ],
+  "rules": [
+    "Use context-aware normalization; never blindly expand ambiguous abbreviations.",
+    "Keep script_text, subtitle_text, and tts_text separate.",
+    "Only apply phoneme/G2P overrides after verifying support in the pinned Kokoro runtime."
+  ]
+}
