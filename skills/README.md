@@ -1,0 +1,33 @@
+# CineForge Skills
+
+This directory contains specialist filmmaking skills for one existing host AI agent. Skills are reusable knowledge and workflows, not independent agents.
+
+## Core
+
+| Skill | Status | Responsibility |
+|---|---|---|
+| [film-production-orchestrator](core/film-production-orchestrator/SKILL.md) | review | Coordinates project stages, approvals, specialist routing, state, handoffs, and recovery |
+
+## Planned skill families
+
+The following skills are defined in the [skill catalog and dependency map](../docs/architecture/skill-catalog-and-dependency-map.md). They are planned and are not implemented merely by being listed here.
+
+- **Story and direction:** cinematic-storytelling, screenplay-writing, directing-and-storyboarding.
+- **Visual craft:** cinematography, production-design-and-visual-bible, visual-continuity-and-artifact-inspection, film-editing.
+- **Audio and language:** kokoro-tts-production, sound-design-and-audio-post, subtitles-and-localization.
+- **Asset intelligence:** asset-research-and-selection, ai-media-production (optional), asset-rights-and-attribution.
+- **Engineering:** python-media-automation, ffmpeg-video-engineering, render-cache-and-resource-optimization.
+- **Quality and delivery:** ai-slop-prevention-and-humanization, production-quality-control, delivery-and-publishing.
+
+## Skill authoring rules
+
+Before adding a skill:
+1. Read [Skill Specification Standard](../docs/standards/skill-specification-standard.md).
+2. Confirm ownership and dependencies in the [catalog](../docs/architecture/skill-catalog-and-dependency-map.md).
+3. Use the required `SKILL.md` structure and include meaningful evaluation cases.
+4. Do not claim a tool or capability exists unless it is available and verified.
+5. Run the skill's direct tests and affected integration tests before promoting it to `approved`.
+
+## Implementation status
+
+Only entries explicitly linked to a real skill file are implemented as repository content. A `review` skill is drafted but not yet approved by passing runtime tests. Planned skills remain planned until their own files, tests, and audits exist.
