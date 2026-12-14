@@ -3,6 +3,9 @@
 **Version:** 0.1.0  
 **Status:** Test definitions; runtime execution pending.
 
+**Case schema:** `1.0.0`  
+**Execution status:** Definitions only; all cases remain `NOT RUN` until evidence is recorded.
+
 ### CIN-001 — Dramatic purpose before camera choice
 
 - **Evaluator:** `human`
