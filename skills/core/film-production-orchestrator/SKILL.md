@@ -153,7 +153,7 @@ Approval applies only to the item, version, and purpose presented. Examples:
 - approving a preview does not automatically approve the final-resolution render;
 - approving a creative cut does not waive final technical, rights, or QC checks.
 
-Silence, elapsed time, continued conversation, or a specialist's confidence is never approval.
+Do not interpret silence as approval. Elapsed time, continued conversation, or a specialist's confidence is never approval.
 
 ### 4.5 Resource-aware production
 
@@ -187,6 +187,8 @@ For dialogue prepared for Kokoro, preserve three linked but separate text repres
 - `tts_text`: context-normalized pronunciation-friendly text supplied to Kokoro.
 
 Example: when `10x` means a multiplier, the screenplay and subtitle may retain `10x`, while `tts_text` uses "ten times". Do not silently mutate the screenplay or subtitle to fix TTS pronunciation. The Kokoro specialist owns normalization, pronunciation lexicon, runtime compatibility, and speech QA. The orchestrator checks that all representations refer to the same dialogue cue and approved screenplay version.
+
+
 
 
 
