@@ -21,7 +21,10 @@ It did not execute the skills inside a host agent, run media tools, or render th
 | Shared required content sections | 12 of 12 in every skill |
 | Required frontmatter fields | 7 of 7 in every skill |
 | Shared output-envelope fields | 7 of 7 in every skill |
-| Acceptance-case definitions | 230 |\n| Canonical case fields present | 6 of 6 in all 230 cases |\n| Globally unique case IDs | 230 |\n| Generated index entries | 230 |
+| Acceptance-case definitions | 230 |
+| Canonical case fields present | 6 of 6 in all 230 cases |
+| Globally unique case IDs | 230 |
+| Generated index entries | 230 |
 
 The 230 acceptance cases are specifications for future execution. They are not passing test results.
 
