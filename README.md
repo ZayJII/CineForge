@@ -157,7 +157,7 @@ These are target standards; actual export support will be implemented and valida
 - [Skill index](skills/README.md) — all 20 skill modules, status, tests, and audit records.
 - [Evaluation project and test matrix](docs/standards/evaluation-project-and-test-matrix.md) — reference film, integration cases, and resource measurements.
 - [Skill library integration audit](docs/audits/skill-library-integration-audit.md) — inventory and cross-skill contract audit; runtime validation remains pending.
-- [Repository readiness audit](docs/audits/repository-readiness-audit.md) — final static review of the 20 skill specifications and 230 acceptance-case definitions.
+- [Repository readiness audit](docs/audits/repository-readiness-audit.md) — final static review of the 20 skill specifications and 231 acceptance-case definitions.
 
 ## Design documents
 
@@ -209,11 +209,11 @@ CineForge/
     └── quality/
 ```
 
-Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite using the [Acceptance Case Standard](docs/standards/acceptance-case-standard.md). Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py` from the repository root. The validators check skill structure, canonical case fields, unique IDs, and the generated case index; they do not execute the 230 behavioral cases or approve runtime behavior. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`.
+Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite using the [Acceptance Case Standard](docs/standards/acceptance-case-standard.md). Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py` from the repository root. The validators check skill structure, canonical case fields, unique IDs, and the generated case index; they do not execute the 231 behavioral cases or approve runtime behavior. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`.
 
 ## Latest skill-library audit
 
-The [Skill Depth and Acceptance Audit](docs/audits/skill-depth-and-acceptance-audit.md) reviewed all 20 skill entry points and 230 acceptance-case definitions. The acceptance cases have since been migrated to the canonical schema, indexed, and given a standard-library validator. The remaining host-neutral improvement is to reduce the orchestrator's always-loaded context by moving detailed material into on-demand references. All skills remain in `review`; no behavioral test results are implied.
+The [Skill Depth and Acceptance Audit](docs/audits/skill-depth-and-acceptance-audit.md) reviewed all 20 skill entry points and 231 acceptance-case definitions. The cases use the canonical schema and generated index. The orchestrator entry point has since been reduced by 50.6% and split into four task-scoped references; host-agent selective loading still requires runtime verification. All skills remain in `review`; no behavioral test results are implied.
 
 ## Contributing
 
