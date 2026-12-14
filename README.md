@@ -206,11 +206,11 @@ CineForge/
     └── quality/
 ```
 
-Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite. Substantial skills also include examples or worked examples. Run `python -m unittest discover -s tools -p "test_*.py" -v` and `python tools/validate_skill_library.py` from the repository root. The first command tests the validator itself; the second checks skill metadata, required sections, shared output fields, and test-file presence. A GitHub Actions workflow is configured to run both on relevant changes. These checks are static and do not execute the 230 skill acceptance cases or approve runtime behavior.
+Each skill directory contains a `SKILL.md` entry point and an acceptance-test suite using the [Acceptance Case Standard](docs/standards/acceptance-case-standard.md). Run `python -m unittest discover -s tools -p "test_*.py" -v`, `python tools/validate_skill_library.py`, and `python tools/validate_acceptance_cases.py` from the repository root. The validators check skill structure, canonical case fields, unique IDs, and the generated case index; they do not execute the 230 behavioral cases or approve runtime behavior. Regenerate the index after case edits with `python tools/validate_acceptance_cases.py --write-index`.
 
 ## Latest skill-library audit
 
-The [Skill Depth and Acceptance Audit](docs/audits/skill-depth-and-acceptance-audit.md) reviewed all 20 skill entry points and 230 acceptance-case definitions. It found the specification structure consistent, while identifying the next host-neutral work: normalize the acceptance-case schema, add a case-index validator, and reduce the orchestrator's always-loaded context by moving detailed material into on-demand references. All skills remain in `review`; these are design findings, not runtime test results.
+The [Skill Depth and Acceptance Audit](docs/audits/skill-depth-and-acceptance-audit.md) reviewed all 20 skill entry points and 230 acceptance-case definitions. The acceptance cases have since been migrated to the canonical schema, indexed, and given a standard-library validator. The remaining host-neutral improvement is to reduce the orchestrator's always-loaded context by moving detailed material into on-demand references. All skills remain in `review`; no behavioral test results are implied.
 
 ## Contributing
 
