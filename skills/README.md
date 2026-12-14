@@ -57,16 +57,16 @@ This directory contains specialist filmmaking skills for one existing host AI ag
 | [production-design-and-visual-bible](visual/production-design-and-visual-bible/SKILL.md) | review | Defines visual identity, character/location references, and mixed-media rules |
 | [film-editing](visual/film-editing/SKILL.md) | review | Assembles shots into a coherent film through sequence, rhythm, and pacing |
 
-## Planned skill families
+## Current implementation maturity
 
-The following skills are defined in the [skill catalog and dependency map](../docs/architecture/skill-catalog-and-dependency-map.md). They are planned and are not implemented merely by being listed here.
+All 20 skills in the catalog now have:
+- a `SKILL.md` entry point with the required 13-section specification;
+- a dedicated acceptance-test file;
+- a static design audit report.
 
-- **Story and direction:** cinematic-storytelling, screenplay-writing, directing-and-storyboarding.
-- **Visual craft:** cinematography, production-design-and-visual-bible, visual-continuity-and-artifact-inspection, film-editing.
-- **Audio and language:** kokoro-tts-production, sound-design-and-audio-post, subtitles-and-localization.
-- **Asset intelligence:** asset-research-and-selection, ai-media-production (optional), asset-rights-and-attribution.
-- **Engineering:** python-media-automation, ffmpeg-video-engineering, render-cache-and-resource-optimization.
-- **Quality and delivery:** ai-slop-prevention-and-humanization, production-quality-control, delivery-and-publishing.
+The repository currently contains **230 acceptance-test definitions** across the 20 skills. These are test cases written for future execution; they are not 230 passing runtime tests. All 20 skills remain in `review` until their host-agent behavior and downstream handoffs are tested.
+
+The only optional specialist is `ai-media-production`. It requires an actual image/video generation capability from the host agent and is not a dependency of the core system.
 
 ## Skill authoring rules
 
@@ -102,4 +102,4 @@ Before adding a skill:
 
 ## Implementation status
 
-Only entries explicitly linked to a real skill file are implemented as repository content. A `review` skill is drafted but not yet approved by passing runtime tests. Planned skills remain planned until their own files, tests, and audits exist.
+All 20 catalog entries have repository skill files, acceptance tests, and static audit reports. They are implemented as skill specifications, not yet runtime-approved. Runtime execution, target-VM benchmarking, and approval remain pending.
